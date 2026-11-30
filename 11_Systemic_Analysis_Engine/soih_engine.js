@@ -24,7 +24,11 @@
 //     motivo }», el ajuste que vendra despues (subir ingresos o bajar gasto): el deficit no evita el ajuste, lo aplaza. El
 //     motor evalua el escenario con esas variables tambien fijadas, como origenes que empiezan con ese retardo; su efecto
 //     entra en la primera ronda y en el saldo, no queda escondido como efecto de vuelta. Se detiene si falta o no ajusta.
-// Con caso.js sin «condicion», «buscarPaquetes», «senales», «financiacion» ni «diferido», las salidas son identicas.
+//  6. CARA FISCAL AUSENTE (28/11/2026, H23): caso.caraFiscalAusente = { motivo, palancas: { id: 'sube'|'baja' } } para un
+//     mapa sin variables de presupuesto. Esos sentidos de palanca no entran en la eleccion de paquetes, el supuesto de cada
+//     escenario que los mueve lo dice y el simulador avisa. Es la forma provisional; la completa es «financiacion».
+// Con caso.js sin «condicion», «buscarPaquetes», «senales», «financiacion», «diferido» ni «caraFiscalAusente», las salidas
+// son identicas.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -61,11 +65,14 @@ for (const e of caso.edges) {
   if (!e.mecanismo) errores.push(`${e.id}: falta mecanismo`);
   if (!/^D[0-3]$/.test(e.D)) errores.push(`${e.id}: nivel D invalido`);
   // Nivel de percepcion: se deriva, no se declara. Regla fija:
-  //   sin expresiones -> P0; una -> P1; varias de un mismo bloque de interes -> P2; de dos bloques o mas -> P3.
+  //   sin expresiones -> P0; una persona -> P1; varias personas de un mismo bloque de interes -> P2; de dos bloques o mas -> P3.
+  //   Cuenta PERSONAS distintas, no frases (27/11/2026, hallazgo H28 de la auditoria externa: dos frases de la misma
+  //   persona subian una conjetura a confianza baja). Sin campo «actor», cada frase cuenta como una persona.
   {
     const sts = (e.statements || []).map(id => S.get(id)).filter(Boolean);
     const bloques = new Set(sts.map(x => x.bloque));
-    e.P = sts.length === 0 ? 'P0' : bloques.size >= 2 ? 'P3' : sts.length >= 2 ? 'P2' : 'P1';
+    const personas = new Set(sts.map(x => x.actor || x.id));
+    e.P = sts.length === 0 ? 'P0' : bloques.size >= 2 ? 'P3' : personas.size >= 2 ? 'P2' : 'P1';
     e.bloques = [...bloques].sort().join('');
     e.tipos = [...new Set(sts.map(x => x.tipo))];
     e.hip = !!e.hipotesis;
@@ -90,13 +97,18 @@ if (errores.length) {
   process.exit(1);
 }
 
-// ---------- 2. Regla de confianza (seccion 10 de la metodologia v0.2) ----------
+// ---------- 2. Regla de confianza ----------
+// Desde el 27/11/2026 (hallazgo H02 de la auditoria externa; decision aceptada por el autor): el consenso de los
+// actores NO sube la confianza por encima de lo que dan los datos. Antes, D2 + P3 daba Alta y D1 + P3 daba Media, de modo
+// que una asociacion (o un dato descriptivo) mas el acuerdo de dos bloques de interes entraba en el nivel exigente sin
+// identificacion causal. Ahora: Alta = D3; Media = D2; Baja = D1, o percepcion de varias personas (P2/P3) sin datos.
+// La percepcion solo decide si una relacion sin datos queda «con apoyo» (Baja) o como conjetura.
 const NIVELES = ['Conjetura', 'Baja', 'Media', 'Alta'];
 function confianza(e) {
   const p = +e.P[1], d = +e.D[1];
   let n;
-  if (d === 3 || (d === 2 && p === 3)) n = 3;
-  else if (d === 2 || (d === 1 && p === 3)) n = 2;
+  if (d === 3) n = 3;
+  else if (d === 2) n = 2;
   else if (d === 1 || p >= 2) n = 1;
   else n = 0;
   if (e.disputada && n > 0) n -= 1;
@@ -580,6 +592,24 @@ if (caso.resultados) {
       if (!equilibrada(Object.assign({ [p.id]: dir === 'sube' ? 1 : -1 }, par))) { console.error('Financiacion: la palanca ' + p.id + ' (' + dir + ') no declara su pareja de financiacion'); process.exit(1); }
     }
   }
+  // Cara fiscal ausente (28/11/2026, hallazgo H23 de la auditoria externa): en un caso cuyo mapa no tiene variables de
+  // presupuesto, caso.caraFiscalAusente = { motivo, palancas: { id: 'sube'|'baja' } } declara los sentidos de palanca que
+  // gastan o renuncian a ingresos. Su coste no esta en el mapa, asi que: (1) no entran en la eleccion de paquetes (siguen
+  // en la tabla de medidas aisladas, rotuladas); (2) el supuesto de cada escenario que las mueve lo dice; (3) el simulador
+  // avisa al moverlas. No puede convivir con caso.financiacion, que es la forma completa de tratarlo.
+  const CFA = new Map();
+  if (caso.caraFiscalAusente) {
+    if (caso.financiacion) { console.error('caraFiscalAusente: no puede declararse junto con financiacion'); process.exit(1); }
+    if (!caso.caraFiscalAusente.motivo) { console.error('caraFiscalAusente: falta el motivo'); process.exit(1); }
+    for (const [id, dir] of Object.entries(caso.caraFiscalAusente.palancas || {})) {
+      const p = (caso.palancas || []).find(q => q.id === id);
+      if (!p || (dir !== 'sube' && dir !== 'baja') || !p[dir]) { console.error('caraFiscalAusente: ' + id + ' (' + dir + ') no es una palanca con ese sentido'); process.exit(1); }
+      CFA.set(id, dir === 'sube' ? 1 : -1);
+    }
+    if (!CFA.size) { console.error('caraFiscalAusente: no declara ninguna palanca'); process.exit(1); }
+  }
+  const sinCoste = fija => Object.entries(fija).filter(([id, v]) => CFA.has(id) && Math.sign(v) === CFA.get(id)).map(([id]) => id);
+  for (const s of (caso.escenarios || [])) { const sc = sinCoste(s.fija); if (sc.length) s.supuesto = (s.supuesto ? s.supuesto.replace(/\s*$/, '') + ' ' : '') + 'Coste fiscal fuera del mapa: ' + sc.map(id => nombre(id)).join('; ') + ' gasta o deja de ingresar, y el mapa no tiene las variables donde estaría ese coste. ' + caso.caraFiscalAusente.motivo; }
   const datosSim = {
     titulo: caso.titulo, umbral: UMBRAL,
     clusters: datosMapa.clusters,
@@ -588,6 +618,19 @@ if (caso.resultados) {
     resultados: caso.resultados, escenarios: caso.escenarios || [],
     pos: Object.assign({}, (caso.esquema || {}).pos || {}, (caso.esquema || {}).posExtra || {}), arriba: (caso.esquema || {}).etiquetaArriba || []
   };
+  // Nivel «con la premisa» en el simulador (19/11/2026): la misma regla que el nivel 3 de la busqueda de paquetes
+  // (relaciones con apoyo, sin condicionales ni hipotesis, mas las que la premisa da por ciertas y menos las que retira).
+  // Las condicionales que la premisa activa entran en las aristas marcadas (k: 1) y solo cuentan en ese nivel.
+  if (caso.premisas) {
+    const clave = (a, b) => a + '>' + b;
+    const act = new Set(caso.premisas.activa.map(p => clave(p[0], p[1]))), des = new Set(caso.premisas.desactiva.map(p => clave(p[0], p[1])));
+    for (const e of EC) if (act.has(clave(e.de, e.a))) datosSim.aristas.push({ id: e.id, de: e.de, a: e.a, p: e.pol, c: e.nConf, h: e.hip ? 1 : 0, q: e.disputada ? 1 : 0, r: RET[e.retardo] || 0, m: e.mecanismo, k: 1 });
+    datosSim.premisa = {
+      nombre: caso.premisas.nombre || 'Premisa declarada',
+      activa: E.concat(EC).filter(e => act.has(clave(e.de, e.a))).map(e => e.id),
+      desactiva: E.concat(EC).filter(e => des.has(clave(e.de, e.a))).map(e => e.id)
+    };
+  }
 
   // ---- Evaluacion de escenarios: mismo calculo que el simulador, hecho aqui para dejarlo escrito.
   // Para cada escenario se fijan sus variables y se cuentan todos los caminos simples de hasta PROF relaciones
@@ -810,9 +853,11 @@ if (caso.resultados) {
       CRIT.push({ id: 'P4I', nombre: 'Menor coste social, solo intervención', filtro: x => x.a.sMej >= 1 && familia(x) === 'intervencion', regla: 'La misma regla, eligiendo solo entre medidas que intervienen el mercado. ' + reglaSoc, f: fSoc });
       CRIT.push({ id: 'P4M', nombre: 'Menor coste social, solo mercado', filtro: x => x.a.sMej >= 1 && familia(x) === 'mercado', regla: 'La misma regla, eligiendo solo entre medidas que dejan actuar a la oferta y la demanda. ' + reglaSoc, f: fSoc });
     }
-    const texto = (fija) => Object.entries(fija).filter(([id]) => caso.palancas.some(q => q.id === id)).map(([id, v]) => { const p = caso.palancas.find(q => q.id === id); const t = v > 0 ? p.sube : p.baja; const par = p.pareja && p.pareja[v > 0 ? 'sube' : 'baja']; return par ? t + ' (pareja: ' + Object.entries(par).map(([q, w]) => (w > 0 ? '▲ ' : '▼ ') + nombre(q)).join(', ') + ')' : t; });
+    if (CFA.size) for (const c of CRIT) c.regla += ' No se eligen paquetes con medidas cuyo coste fiscal está fuera del mapa (' + [...CFA].map(([id, v]) => { const p = caso.palancas.find(q => q.id === id); return v > 0 ? p.sube : p.baja; }).join('; ') + '): se informan como medidas aisladas.';
+    const texto = (fija) => Object.entries(fija).filter(([id]) => caso.palancas.some(q => q.id === id)).map(([id, v]) => { const p = caso.palancas.find(q => q.id === id); const t = v > 0 ? p.sube : p.baja; const par = p.pareja && p.pareja[v > 0 ? 'sube' : 'baja']; const t2 = CFA.has(id) && Math.sign(v) === CFA.get(id) ? t + ' (coste fiscal fuera del mapa)' : t; return par ? t2 + ' (pareja: ' + Object.entries(par).map(([q, w]) => (w > 0 ? '▲ ' : '▼ ') + nombre(q)).join(', ') + ')' : t2; });
     const pal = id => caso.palancas.find(q => q.id === id);
-    const paquetes = !BUSCAR ? [] : CRIT.map(c => { const s = todos.filter(c.filtro).sort(c.f); return { c, mejor: s[0], top: s.slice(0, 8), empate: s.filter(x => c.f(x, s[0]) === 0) }; }).filter(p => p.mejor);
+    // caraFiscalAusente: los paquetes con un sentido de palanca sin coste en el mapa no se eligen (siguen como medidas aisladas)
+    const paquetes = !BUSCAR ? [] : CRIT.map(c => { const s = todos.filter(c.filtro).filter(x => !sinCoste(x.fija).length).sort(c.f); return { c, mejor: s[0], top: s.slice(0, 8), empate: s.filter(x => c.f(x, s[0]) === 0) }; }).filter(p => p.mejor);
     const SIM = { mejora: '<b style="color:#276749">Mejora</b>', empeora: '<b style="color:#C05621">Empeora</b>', contrario: '<b style="color:#6B46C1">Señales contrarias</b>', nada: '<span style="color:#9FB3C8">Sin vía</span>', fijada: '<span style="color:#52606D">Fijada</span>' };
     frag.paquetesResumen = tabla(['Criterio', 'Medidas del paquete', 'Mejoran', 'De ellos, con vuelta en contra', 'Empeoran', 'Señales contrarias', 'Actores con algún perjuicio', 'Con evidencia media o alta: mejoran / empeoran / contrarias'],
       paquetes.map(p => [`<b>${p.c.id} · ${esc(p.c.nombre)}</b>`, '<ul style="margin:0;padding-left:14pt">' + texto(p.mejor.fija).map(t => `<li>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</li>`).join('') + '</ul>', p.mejor.a.mej, p.mejor.a.reb, p.mejor.a.emp, p.mejor.a.con, p.mejor.a.gEmp, `${p.mejor.b.mej} / ${p.mejor.b.emp} / ${p.mejor.b.con}`]),
@@ -950,6 +995,7 @@ if (caso.resultados) {
     }
     if (!BUSCAR) resumen.busqueda = { desactivada: caso.motivoSinPaquetes || true, palancas: caso.palancas.length, medidasAisladas: todos.length };
     else resumen.busqueda = { maxMedidas: MAXK, familias: Object.fromEntries(['intervencion', 'mercado', 'mixto', 'sin clasificar'].map(k => [k, todos.filter(x => familia(x) === k).length])), combinaciones: todos.length, palancas: caso.palancas.length, paquetes: paquetes.map(p => ({ criterio: p.c.id, nombre: p.c.nombre, medidas: texto(p.mejor.fija), fija: p.mejor.fija, todo: { mejoran: p.mejor.a.mej, conVueltaEnContra: p.mejor.a.reb, empeoran: p.mejor.a.emp, contrarias: p.mejor.a.con, actoresConPerjuicio: p.mejor.a.gEmp, actoresLimpios: p.mejor.a.limpios, actoresConMejora: p.mejor.a.gMej, social: { mejoran: p.mejor.a.sMej, empeoran: p.mejor.a.sEmp, contrarias: p.mejor.a.sCon, saldo: p.mejor.a.sBal, saldoFirme: p.mejor.b.sBal } }, empatados: p.empate.map(x => texto(x.fija)), firme: { mejoran: p.mejor.b.mej, empeoran: p.mejor.b.emp, contrarias: p.mejor.b.con } })) };
+    if (CFA.size && BUSCAR) resumen.busqueda.caraFiscalAusente = { motivo: caso.caraFiscalAusente.motivo, palancas: Object.fromEntries(CFA), combinacionesExcluidas: todos.filter(x => sinCoste(x.fija).length).length, combinacionesElegibles: todos.filter(x => !sinCoste(x.fija).length).length };
     paquetes.forEach(p => datosSim.escenarios.push({ id: p.c.id, nombre: `Paquete ${p.c.id}: ${p.c.nombre}`, fija: p.mejor.fija, lectura: 'Paquete elegido por cálculo entre todas las combinaciones de palancas. ' + p.c.regla, supuesto: Object.keys(p.mejor.fija).filter(id => pal(id)).map(id => pal(id).supuesto).filter(Boolean).join('; ') || 'Ninguno.' }));
   }
 
@@ -960,6 +1006,7 @@ if (caso.resultados) {
   for (const p of (pub.pruebas || [])) if (p.escenario && !hayEsc(p.escenario)) { console.error(`Simulador: prueba con escenario desconocido ${p.escenario}`); process.exit(1); }
   datosSim.inicio = pub.inicio || null; datosSim.pruebas = pub.pruebas || []; datosSim.publico = pub.publico || null;
   // Textos del panel que dependen del caso (sin ellos, los del caso de vivienda)
+  if (CFA.size) datosSim.caraFiscalAusente = { motivo: caso.caraFiscalAusente.motivo, palancas: Object.fromEntries(CFA) };
   if (pub.tituloDecisiones) datosSim.tituloDecisiones = pub.tituloDecisiones;
   if (pub.ejemploMantiene) datosSim.ejemploMantiene = pub.ejemploMantiene;
   // Variable foco (opcional): el simulador enseña cómo le llega el efecto de cada palanca, cadena a cadena.

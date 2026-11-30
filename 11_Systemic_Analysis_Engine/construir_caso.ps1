@@ -47,5 +47,11 @@ foreach ($pl in $Plantilla) {
     $html = $pl -replace '\.plantilla\.html$', '.html'
     & node (Join-Path $aqui 'montar_documento.js') $pl $Caso $html
     if ($LASTEXITCODE -ne 0) { throw "No se pudo montar el documento $pl" }
-    & (Join-Path (Split-Path $pl -Parent) 'html_a_word.ps1') -Html $html -Destino $Caso -Apaisado
+    # Apaisado salvo que la plantilla declare <meta name="orientacion" content="vertical"> (19/11/2026)
+    $conv = Join-Path (Split-Path $pl -Parent) 'html_a_word.ps1'
+    if (Select-String -Path $pl -Pattern '<meta name="orientacion" content="vertical">' -SimpleMatch -Quiet) {
+        & $conv -Html $html -Destino $Caso
+    } else {
+        & $conv -Html $html -Destino $Caso -Apaisado
+    }
 }

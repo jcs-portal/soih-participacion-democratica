@@ -1,111 +1,190 @@
 {
   "afirmacionesCotejadas": 0,
   "variables": 215,
-  "relaciones": 339,
+  "relaciones": 313,
   "statements": 0,
   "clusters": 6,
   "porConfianza": {
-    "Conjetura": 33,
-    "Baja": 112,
-    "Media": 123,
-    "Alta": 71
+    "Conjetura": 44,
+    "Baja": 116,
+    "Media": 102,
+    "Alta": 51
   },
-  "disputadas": 7,
+  "disputadas": 8,
   "porTipo": {
-    "flujo": 43,
-    "stock": 108,
+    "flujo": 44,
+    "stock": 107,
     "sintoma": 9,
     "decision": 48,
     "exogena": 7
   },
   "noMedidas": 3,
-  "buclesSinConjeturas": 107,
-  "R": 59,
-  "B": 48,
-  "buclesConConjeturas": 107,
-  "buclesConHipotesis": 116,
-  "conjuntoReducido": 50,
+  "buclesSinConjeturas": 14,
+  "R": 8,
+  "B": 6,
+  "buclesConConjeturas": 14,
+  "buclesConHipotesis": 37,
+  "conjuntoReducido": 14,
   "longitudMaxima": 8,
-  "hipotesis": 29,
+  "hipotesis": 40,
   "contables": 28,
-  "conApoyo": 278,
+  "conApoyo": 241,
   "conjeturas": 4,
-  "altaNoContable": 43,
-  "mediaNoContable": 123,
-  "bajaNoContable": 112,
+  "altaNoContable": 23,
+  "mediaNoContable": 102,
+  "bajaNoContable": 116,
   "sinCaminoASintoma": [
     "Amnistías fiscales",
     "Impuesto sobre las transacciones financieras",
     "Diseño del IMV",
+    "Prestaciones universales",
     "Empleo",
     "Salarios",
+    "Declive económico e industrial del territorio",
     "Gasto e inversión municipal",
+    "Desigualdad territorial de la renta",
     "Precios de bienes y servicios intensivos en trabajo de salario bajo",
     "Horas trabajadas de los asalariados de salario bajo",
     "Ingresos por cotizaciones sociales",
     "Repartidores y trabajadores de plataformas con contrato laboral",
+    "Renta del barrio",
+    "Exclusión social del hogar",
+    "Clase social objetiva",
     "Clase social subjetiva",
+    "Nivel educativo",
+    "Estructura por edad y generación",
+    "Género",
+    "Tamaño del hábitat",
+    "Segregación residencial por renta",
+    "Estatus social subjetivo",
+    "Agravio y sensación de ser despreciado",
+    "Interés por la política y la campaña",
+    "Confianza interpersonal",
+    "Tejido asociativo y voluntariado",
+    "Afiliación sindical",
+    "Protesta",
+    "Ira y desconfianza como emociones políticas",
+    "Soledad no deseada",
     "Preocupación por la inmigración (saliencia)",
     "Sobreestimación del número de inmigrantes",
     "Percepción de abuso de ayudas por inmigrantes",
     "Apoyo a la redistribución",
+    "Contacto intergrupal y concentración local de inmigrantes",
+    "Identidad nacional y territorial",
+    "Autoritarismo como rasgo",
+    "Conspiracionismo",
     "Emancipación juvenil",
     "Despoblación y resentimiento rural",
+    "Minoría gitana en situación de exclusión",
+    "Actitudes populistas",
     "Rechazo a la inmigración por motivos económicos",
+    "Sentido del deber de votar",
+    "Cambio económico y cultural",
+    "Renta del hogar",
     "Acceso a servicios públicos en el territorio",
+    "Aislamiento social objetivo",
+    "Cierre de lugares de encuentro locales",
+    "Eficacia política externa",
+    "Desigualdad e injusticia distributiva percibidas",
     "Preferencia por la independencia",
     "Participación cívica",
+    "Rechazo a la inmigración por motivos culturales",
+    "Atentado terrorista grave",
+    "Epidemia con riesgo de contagio el día de la votación",
+    "Movilización del 15M (2011)",
+    "Rabia por la situación económica",
+    "Participación electoral total",
     "Abstención involuntaria («no pudo»)",
     "Abstención por desafección",
+    "Brecha de participación por renta del barrio",
     "Brecha de participación por edad",
+    "Participación del CERA",
+    "Polarización afectiva",
+    "Polarización ideológica percibida",
+    "Falsa polarización",
+    "Partidismo negativo y voto en contra",
+    "Fragmentación",
     "Antipluralismo de los partidos",
     "Saliencia de la inmigración en la oferta",
     "Voto a partidos con conductas antipluralistas",
     "Desproporcionalidad",
+    "Barrera para conseguir escaño (fórmula y circunscripción)",
+    "Tipo de lista",
+    "Voto rogado (pedir antes el voto desde el extranjero)",
+    "Facilidades del voto por correo",
     "Calendario y tipo de elección",
     "% del censo del partido más votado",
     "% del censo de la investidura",
+    "Inestabilidad del gobierno",
+    "Respuesta desigual de las políticas",
     "Contacto de campaña",
+    "Negatividad de las campañas",
     "Apelaciones emocionales",
+    "Hábito de votar",
+    "Voto a la derecha radical",
     "Voto populista o antiestablishment",
+    "Valoración de la situación política",
+    "Entrada de partidos nuevos",
+    "Mayoría absoluta de un partido",
     "Acuerdos entre partidos",
+    "Ideología del gobierno",
+    "Percepción de respuesta desigual",
     "Nivel educativo de los gobernantes",
     "Atención de los programas a la pobreza",
     "Posiciones restrictivas de los partidos tradicionales",
     "Normalización de la derecha radical",
     "Políticas aprobadas con la derecha radical",
+    "Valoración de la gestión del Gobierno",
+    "Electorado que se ubica en la izquierda",
     "Abstención diferencial entre generales y autonómicas",
+    "Llamamientos a la abstención o al voto nulo",
+    "Derecha radical en el gobierno o sosteniéndolo",
     "Evitación de noticias",
+    "Interés por las noticias",
     "Publicidad institucional",
     "Transparencia de la propiedad de los medios",
     "Independencia de los medios públicos (RTVE)",
     "Discusión política transversal",
+    "Desinformación contra la integridad electoral",
     "Respuesta a los bulos",
+    "Confianza en la integridad electoral",
     "Regulación de la IA y de las plataformas",
     "Aplicación de la DSA",
+    "Exposición a la automatización",
+    "Polarización del empleo",
+    "Uso de internet por edad, renta, estudios y territorio",
+    "Competencias digitales básicas o superiores",
     "Conocimiento político",
+    "Desiertos informativos locales",
     "Cobertura mediática de la inmigración",
     "Difusión de contenido compartido",
     "Reforma de la gobernanza de RTVE",
+    "Irregularidades electorales reales",
     "Democracia liberal (España)",
     "Restricciones judiciales al ejecutivo (España)",
     "Restricciones legislativas al ejecutivo (España)",
     "Libertad de expresión y fuentes alternativas de información (España)",
+    "Corrupción política según V-Dem (España)",
     "Ataques verbales de responsables políticos a jueces",
     "Bloqueo y renovación del CGPJ",
     "Independencia del Fiscal General",
     "Acoso y ataques a periodistas",
     "Espacio cívico",
     "Restricción de la acción popular",
+    "Corrupción percibida como generalizada (ciudadanos)",
     "Percepción de impunidad",
     "Persecución judicial de la corrupción",
+    "Escándalos de corrupción revelados",
     "Regulación de los grupos de presión",
     "Independencia judicial percibida",
     "Capacidad y rapidez de la justicia",
+    "Ratificación de tratados de derechos humanos de la ONU (España)",
     "Procedimiento del artículo 7 del Tratado de la UE",
     "Condicionalidad de los fondos de la UE al Estado de derecho",
+    "Confianza en las instituciones políticas",
     "Satisfacción con el funcionamiento de la democracia",
     "Recursos de inconstitucionalidad con suspensión",
+    "Masa salarial",
     "Participación de los salarios en la renta",
     "Excedente bruto de explotación y renta mixta",
     "Beneficio productivo",
@@ -135,10 +214,14 @@
     "Amnistías fiscales",
     "Impuesto sobre las transacciones financieras",
     "Diseño del IMV",
+    "Prestaciones universales",
+    "Clase social objetiva",
     "Clase social subjetiva",
+    "Ira y desconfianza como emociones políticas",
     "Brecha de participación por edad",
     "Antipluralismo de los partidos",
     "Saliencia de la inmigración en la oferta",
+    "Tipo de lista",
     "Contacto de campaña",
     "Apelaciones emocionales",
     "Publicidad institucional",
@@ -148,6 +231,7 @@
     "Regulación de la IA y de las plataformas",
     "Aplicación de la DSA",
     "Cobertura mediática de la inmigración",
+    "Corrupción política según V-Dem (España)",
     "Independencia del Fiscal General",
     "Restricción de la acción popular",
     "Percepción de impunidad",
@@ -155,6 +239,7 @@
     "Regulación de los grupos de presión",
     "Procedimiento del artículo 7 del Tratado de la UE",
     "Respeto de los derechos humanos en la práctica",
+    "Participación de los salarios en la renta",
     "Excedente bruto de explotación y renta mixta",
     "Aplicación de la defensa de la competencia",
     "«Dinero ocioso»: liquidez de los hogares",
@@ -180,7 +265,7 @@
     "S39: posible doble idea (regla 4): \"Despoblación y resentimiento rural\"",
     "S44: posible doble idea (regla 4): \"Cambio económico y cultural\"",
     "P20: posible doble idea (regla 4): \"Partidismo negativo y voto en contra\"",
-    "P30: posible doble idea (regla 4): \"Fórmula y circunscripción\"",
+    "P30: posible doble idea (regla 4): \"Barrera para conseguir escaño (fórmula y circunscripción)\"",
     "P35: posible doble idea (regla 4): \"Calendario y tipo de elección\"",
     "P69: posible doble idea (regla 4): \"Abstención diferencial entre generales y autonómicas\"",
     "T31: posible doble idea (regla 4): \"Regulación de la IA y de las plataformas\"",
@@ -196,11 +281,19 @@
     "T54: posible doble idea (regla 4): \"Control de datos y efectos de red de las plataformas\""
   ],
   "condicionales": {
-    "total": 30,
-    "bucles": 197,
-    "R": 82,
-    "B": 115,
+    "total": 43,
+    "bucles": 49,
+    "R": 28,
+    "B": 21,
     "lista": [
+      {
+        "id": "R084",
+        "de": "S23",
+        "a": "P46",
+        "signo": "+",
+        "condicion": "si la ira, el miedo o la preocupación se dirigen al PSOE, al PP o a sus líderes",
+        "confianza": "Baja"
+      },
       {
         "id": "R089",
         "de": "S39",
@@ -223,6 +316,14 @@
         "a": "P01",
         "signo": "-",
         "condicion": "salvo cuando la elección autonómica se vive como decisiva, que entonces se invierte",
+        "confianza": "Media"
+      },
+      {
+        "id": "R119",
+        "de": "P31",
+        "a": "P01",
+        "signo": "+",
+        "condicion": "elecciones municipales de municipios en torno a 250 habitantes, con sistema mayoritario plurinominal y voto a personas de varias listas (Sanz 2017, no las generales)",
         "confianza": "Media"
       },
       {
@@ -306,6 +407,14 @@
         "confianza": "Media"
       },
       {
+        "id": "R294",
+        "de": "L24",
+        "a": "P47",
+        "signo": "+",
+        "condicion": "si el Gobierno está señalado por corrupción y concurre un partido antiestablishment nuevo, sin cargos, que la denuncia (como Podemos en 2015)",
+        "confianza": "Baja"
+      },
+      {
         "id": "R324",
         "de": "S25",
         "a": "P47",
@@ -331,7 +440,7 @@
       },
       {
         "id": "R361",
-        "de": "S23",
+        "de": "S59",
         "a": "P17",
         "signo": "-",
         "condicion": "en la distancia PP-PSOE (≈0 en general)",
@@ -354,6 +463,22 @@
         "confianza": "Media"
       },
       {
+        "id": "R371",
+        "de": "P64",
+        "a": "P65",
+        "signo": "+",
+        "condicion": "si la derecha radical no hace el mismo discurso (en España, con Vox haciéndolo, el efecto desaparece)",
+        "confianza": "Baja"
+      },
+      {
+        "id": "R374",
+        "de": "P71",
+        "a": "E50",
+        "signo": "+",
+        "condicion": "si el gobierno de referencia es de centroderecha liberal de mercado sin derecha radical y el gobierno dura más de un año (generosidad, gobiernos nacionales)",
+        "confianza": "Baja"
+      },
+      {
         "id": "R377",
         "de": "P46",
         "a": "P17",
@@ -368,6 +493,14 @@
         "signo": "-",
         "condicion": "en 1996, 2000, 2011 y 2016 (≈0 en 2015, 2019 y 2023)",
         "confianza": "Media"
+      },
+      {
+        "id": "R388",
+        "de": "P67",
+        "a": "P01",
+        "signo": "+",
+        "condicion": "con el PSOE en el Gobierno",
+        "confianza": "Baja"
       },
       {
         "id": "R391",
@@ -402,11 +535,67 @@
         "confianza": "Media"
       },
       {
+        "id": "R441",
+        "de": "E35",
+        "a": "E83",
+        "signo": "+",
+        "condicion": "si la subida es de tipos marginales del IRPF con las deducciones vigentes (ensanchar la base da el signo contrario)",
+        "confianza": "Media"
+      },
+      {
+        "id": "R449",
+        "de": "E84",
+        "a": "P47",
+        "signo": "-",
+        "condicion": "cuando se recorta con un primer ministro de centroizquierda ese año (con uno de centroderecha, mucho menor: distinto de cero solo a los dos y a los tres años); medido en recortes, no en subidas del gasto",
+        "confianza": "Media"
+      },
+      {
         "id": "R463",
         "de": "E86",
         "a": "E87",
         "signo": "+",
         "condicion": "sin respaldo creíble del BCE (en 2012 su anuncio bajó la prima española 209 pb sin cambiar la deuda)",
+        "confianza": "Media"
+      },
+      {
+        "id": "R467",
+        "de": "E86",
+        "a": "E84",
+        "signo": "-",
+        "condicion": "con la deuda pública media del periodo por encima del 61,5 % del PIB (España estaba por debajo en el periodo de la fuente, con ≈0)",
+        "confianza": "Baja"
+      },
+      {
+        "id": "R473",
+        "de": "E50",
+        "a": "P46",
+        "signo": "-",
+        "condicion": "prestaciones a hogares en edad de trabajar y de renta baja, no pensiones ni prestaciones de hogares acomodados",
+        "confianza": "Media"
+      },
+      {
+        "id": "R474",
+        "de": "E50",
+        "a": "S49",
+        "signo": "+",
+        "condicion": "prestaciones a hogares en edad de trabajar y de renta baja, no pensiones ni prestaciones de hogares acomodados",
+        "confianza": "Baja"
+      },
+      {
+        "id": "R481",
+        "de": "E84",
+        "a": "P46",
+        "signo": "-",
+        "condicion": "cuando se recorta con un primer ministro de centroizquierda ese año (con uno de centroderecha, ≈0); medido en recortes, no en subidas del gasto",
+        "confianza": "Baja"
+      },
+      {
+        "id": "R499",
+        "de": "P38",
+        "a": "P01",
+        "signo": "-",
+        "condicion": "si la inestabilidad obliga a repetir las generales en menos de un año",
         "confianza": "Media"
       },
       {
@@ -442,168 +631,133 @@
         "confianza": "Media"
       }
     ],
-    "conApoyo": 30,
+    "conApoyo": 43,
     "escenarios": {
       "E1": {
-        "base": 10,
-        "conCondicionales": 11,
-        "mejoran": 12,
-        "empeoran": 1,
-        "contrarias": 0
-      },
-      "E2": {
-        "base": 8,
-        "conCondicionales": 9,
-        "mejoran": 10,
+        "base": 2,
+        "conCondicionales": 3,
+        "mejoran": 4,
         "empeoran": 1,
         "contrarias": 1
       },
+      "E2": {
+        "base": 2,
+        "conCondicionales": 3,
+        "mejoran": 6,
+        "empeoran": 3,
+        "contrarias": 0
+      },
       "E3": {
-        "base": 7,
+        "base": -1,
+        "conCondicionales": 0,
+        "mejoran": 1,
+        "empeoran": 1,
+        "contrarias": 3
+      },
+      "E4": {
+        "base": 5,
         "conCondicionales": 8,
         "mejoran": 9,
         "empeoran": 1,
-        "contrarias": 2
-      },
-      "E4": {
-        "base": 7,
-        "conCondicionales": 9,
-        "mejoran": 10,
-        "empeoran": 1,
-        "contrarias": 2
+        "contrarias": 1
       },
       "E4D": {
-        "base": 7,
-        "conCondicionales": 9,
-        "mejoran": 10,
+        "base": 5,
+        "conCondicionales": 8,
+        "mejoran": 9,
         "empeoran": 1,
-        "contrarias": 2
-      },
-      "E5": {
-        "base": 1,
-        "conCondicionales": 2,
-        "mejoran": 6,
-        "empeoran": 4,
-        "contrarias": 2
-      },
-      "E5D": {
-        "base": 0,
-        "conCondicionales": 1,
-        "mejoran": 6,
-        "empeoran": 5,
         "contrarias": 1
       },
       "E6": {
-        "base": 11,
-        "conCondicionales": 12,
-        "mejoran": 15,
+        "base": 7,
+        "conCondicionales": 8,
+        "mejoran": 11,
         "empeoran": 3,
         "contrarias": 1
       },
       "E7": {
-        "base": 4,
-        "conCondicionales": 7,
-        "mejoran": 9,
-        "empeoran": 2,
+        "base": 2,
+        "conCondicionales": 2,
+        "mejoran": 5,
+        "empeoran": 3,
         "contrarias": 1
       },
       "E7D": {
-        "base": -1,
-        "conCondicionales": -1,
+        "base": -3,
+        "conCondicionales": -2,
         "mejoran": 1,
-        "empeoran": 2,
-        "contrarias": 9
+        "empeoran": 3,
+        "contrarias": 5
       },
       "F1": {
-        "base": -5,
-        "conCondicionales": -7,
-        "mejoran": 1,
-        "empeoran": 8,
-        "contrarias": 3
+        "base": -2,
+        "conCondicionales": -3,
+        "mejoran": 2,
+        "empeoran": 5,
+        "contrarias": 2
       },
       "F2": {
-        "base": -8,
-        "conCondicionales": -10,
-        "mejoran": 0,
-        "empeoran": 10,
+        "base": -2,
+        "conCondicionales": -1,
+        "mejoran": 3,
+        "empeoran": 4,
         "contrarias": 2
       },
       "F3": {
-        "base": -8,
-        "conCondicionales": -10,
+        "base": -5,
+        "conCondicionales": -4,
         "mejoran": 0,
-        "empeoran": 10,
-        "contrarias": 2
+        "empeoran": 4,
+        "contrarias": 5
       },
       "F4": {
-        "base": -1,
-        "conCondicionales": -3,
+        "base": 0,
+        "conCondicionales": -2,
         "mejoran": 1,
-        "empeoran": 4,
-        "contrarias": 7
+        "empeoran": 3,
+        "contrarias": 5
       },
       "E8": {
-        "base": 6,
-        "conCondicionales": 8,
-        "mejoran": 8,
-        "empeoran": 0,
-        "contrarias": 3
+        "base": 1,
+        "conCondicionales": 0,
+        "mejoran": 3,
+        "empeoran": 3,
+        "contrarias": 1
       },
       "E9": {
-        "base": 9,
-        "conCondicionales": 9,
-        "mejoran": 10,
+        "base": 0,
+        "conCondicionales": 1,
+        "mejoran": 2,
         "empeoran": 1,
-        "contrarias": 0
-      },
-      "E10": {
-        "base": 9,
-        "conCondicionales": 11,
-        "mejoran": 11,
-        "empeoran": 0,
-        "contrarias": 0
+        "contrarias": 3
       },
       "V1": {
-        "base": 5,
+        "base": 0,
         "conCondicionales": -1,
-        "mejoran": 2,
-        "empeoran": 3,
-        "contrarias": 7
+        "mejoran": 3,
+        "empeoran": 4,
+        "contrarias": 2
       },
       "V2": {
-        "base": -5,
+        "base": 0,
+        "conCondicionales": 1,
+        "mejoran": 4,
+        "empeoran": 3,
+        "contrarias": 2
+      },
+      "V5": {
+        "base": 0,
         "conCondicionales": 1,
         "mejoran": 3,
         "empeoran": 2,
-        "contrarias": 7
-      },
-      "V3": {
-        "base": 0,
-        "conCondicionales": 0,
-        "mejoran": 0,
-        "empeoran": 0,
-        "contrarias": 0
-      },
-      "V4": {
-        "base": 0,
-        "conCondicionales": 0,
-        "mejoran": 0,
-        "empeoran": 0,
-        "contrarias": 0
-      },
-      "V5": {
-        "base": 6,
-        "conCondicionales": 0,
-        "mejoran": 2,
-        "empeoran": 2,
-        "contrarias": 6
+        "contrarias": 2
       },
       "V6": {
-        "base": -6,
-        "conCondicionales": 0,
+        "base": 0,
+        "conCondicionales": -1,
         "mejoran": 2,
-        "empeoran": 2,
-        "contrarias": 6
+        "empeoran": 3,
+        "contrarias": 2
       }
     },
     "conEfecto": [
@@ -613,16 +767,12 @@
         "a": "Polarización afectiva",
         "signo": "-",
         "escenarios": [
-          "E4",
-          "E4D",
-          "F1",
-          "F4",
           "V1",
           "V2",
           "V5",
           "V6"
         ],
-        "medidas": 8
+        "medidas": 0
       },
       {
         "id": "R289",
@@ -630,15 +780,12 @@
         "a": "Confianza en las instituciones políticas",
         "signo": "-",
         "escenarios": [
-          "E5",
-          "E5D",
-          "F4",
           "V1",
           "V2",
           "V5",
           "V6"
         ],
-        "medidas": 6
+        "medidas": 0
       },
       {
         "id": "R291",
@@ -651,19 +798,12 @@
           "E3",
           "E4",
           "E4D",
-          "E5",
-          "E5D",
-          "E7",
-          "F1",
           "F2",
           "F3",
           "E8",
-          "V1",
-          "V2",
-          "V5",
-          "V6"
+          "E9"
         ],
-        "medidas": 21
+        "medidas": 13
       },
       {
         "id": "R366",
@@ -675,12 +815,25 @@
           "E4D",
           "E6",
           "E7",
-          "F1",
-          "E10",
-          "V1",
-          "V2"
+          "F1"
         ],
-        "medidas": 10
+        "medidas": 6
+      },
+      {
+        "id": "R374",
+        "de": "Derecha radical en el gobierno o sosteniéndolo",
+        "a": "Gasto en protección social",
+        "signo": "+",
+        "escenarios": [
+          "E1",
+          "E8",
+          "E9",
+          "V1",
+          "V2",
+          "V5",
+          "V6"
+        ],
+        "medidas": 4
       },
       {
         "id": "R377",
@@ -692,195 +845,186 @@
           "E4D",
           "E6",
           "E7",
+          "E7D",
           "F1",
-          "F2",
-          "F3",
           "F4",
           "E8",
-          "E10",
           "V1",
           "V2",
           "V5",
           "V6"
         ],
-        "medidas": 10
+        "medidas": 8
+      },
+      {
+        "id": "R441",
+        "de": "Presión fiscal",
+        "a": "Elusión y traslado de bases de las rentas y patrimonios altos",
+        "signo": "+",
+        "escenarios": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "medidas": 4
+      },
+      {
+        "id": "R463",
+        "de": "Deuda pública",
+        "a": "Prima de riesgo soberana",
+        "signo": "+",
+        "escenarios": [
+          "E2",
+          "E7",
+          "E7D",
+          "F4"
+        ],
+        "medidas": 3
+      },
+      {
+        "id": "R467",
+        "de": "Deuda pública",
+        "a": "Gasto público en servicios",
+        "signo": "-",
+        "escenarios": [
+          "E2",
+          "E7",
+          "E7D",
+          "F4"
+        ],
+        "medidas": 3
       }
     ]
   },
   "escenarios": [
     {
       "id": "E1",
-      "mejora": 11,
+      "mejora": 3,
       "empeora": 1,
       "contrario": 0,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 1,
+      "nada": 28,
+      "mejoraConVueltaEnContra": 0,
       "empeoraConVueltaAFavor": 0
     },
     {
       "id": "E2",
-      "mejora": 9,
-      "empeora": 1,
-      "contrario": 2,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 7,
+      "mejora": 5,
+      "empeora": 3,
+      "contrario": 0,
+      "nada": 24,
+      "mejoraConVueltaEnContra": 1,
       "empeoraConVueltaAFavor": 1
     },
     {
       "id": "E3",
-      "mejora": 9,
+      "mejora": 1,
       "empeora": 2,
       "contrario": 1,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 6,
+      "nada": 28,
+      "mejoraConVueltaEnContra": 1,
       "empeoraConVueltaAFavor": 1
     },
     {
       "id": "E4",
-      "mejora": 10,
-      "empeora": 3,
-      "contrario": 0,
-      "nada": 19,
-      "mejoraConVueltaEnContra": 8,
-      "empeoraConVueltaAFavor": 3
-    },
-    {
-      "id": "E4D",
-      "mejora": 10,
-      "empeora": 3,
-      "contrario": 0,
-      "nada": 19,
-      "mejoraConVueltaEnContra": 8,
-      "empeoraConVueltaAFavor": 3
-    },
-    {
-      "id": "E5",
-      "mejora": 6,
-      "empeora": 5,
-      "contrario": 1,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 6,
-      "empeoraConVueltaAFavor": 5
-    },
-    {
-      "id": "E5D",
-      "mejora": 6,
-      "empeora": 6,
-      "contrario": 0,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 6,
-      "empeoraConVueltaAFavor": 5
-    },
-    {
-      "id": "E6",
-      "mejora": 15,
-      "empeora": 4,
-      "contrario": 0,
-      "nada": 13,
-      "mejoraConVueltaEnContra": 6,
-      "empeoraConVueltaAFavor": 2
-    },
-    {
-      "id": "E7",
-      "mejora": 8,
-      "empeora": 4,
-      "contrario": 0,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 8,
-      "empeoraConVueltaAFavor": 4
-    },
-    {
-      "id": "E7D",
-      "mejora": 1,
-      "empeora": 2,
-      "contrario": 9,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 1,
-      "empeoraConVueltaAFavor": 2
-    },
-    {
-      "id": "F1",
-      "mejora": 3,
-      "empeora": 8,
-      "contrario": 1,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 3,
-      "empeoraConVueltaAFavor": 8
-    },
-    {
-      "id": "F2",
-      "mejora": 1,
-      "empeora": 9,
-      "contrario": 2,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 1,
-      "empeoraConVueltaAFavor": 8
-    },
-    {
-      "id": "F3",
-      "mejora": 1,
-      "empeora": 9,
-      "contrario": 2,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 1,
-      "empeoraConVueltaAFavor": 8
-    },
-    {
-      "id": "F4",
-      "mejora": 1,
-      "empeora": 2,
-      "contrario": 9,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 1,
-      "empeoraConVueltaAFavor": 2
-    },
-    {
-      "id": "E8",
-      "mejora": 7,
-      "empeora": 1,
-      "contrario": 2,
-      "nada": 22,
-      "mejoraConVueltaEnContra": 1,
-      "empeoraConVueltaAFavor": 0
-    },
-    {
-      "id": "E9",
-      "mejora": 10,
-      "empeora": 1,
-      "contrario": 0,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 5,
-      "empeoraConVueltaAFavor": 0
-    },
-    {
-      "id": "E10",
-      "mejora": 10,
-      "empeora": 1,
-      "contrario": 0,
-      "nada": 20,
-      "mejoraConVueltaEnContra": 9,
-      "empeoraConVueltaAFavor": 1
-    },
-    {
-      "id": "V1",
       "mejora": 8,
       "empeora": 3,
       "contrario": 0,
       "nada": 21,
       "mejoraConVueltaEnContra": 2,
-      "empeoraConVueltaAFavor": 0
+      "empeoraConVueltaAFavor": 3
     },
     {
-      "id": "V2",
-      "mejora": 3,
-      "empeora": 8,
+      "id": "E4D",
+      "mejora": 8,
+      "empeora": 3,
       "contrario": 0,
       "nada": 21,
-      "mejoraConVueltaEnContra": 0,
+      "mejoraConVueltaEnContra": 2,
+      "empeoraConVueltaAFavor": 3
+    },
+    {
+      "id": "E6",
+      "mejora": 11,
+      "empeora": 4,
+      "contrario": 0,
+      "nada": 17,
+      "mejoraConVueltaEnContra": 2,
+      "empeoraConVueltaAFavor": 1
+    },
+    {
+      "id": "E7",
+      "mejora": 4,
+      "empeora": 2,
+      "contrario": 2,
+      "nada": 24,
+      "mejoraConVueltaEnContra": 4,
       "empeoraConVueltaAFavor": 2
     },
     {
-      "id": "V3",
+      "id": "E7D",
+      "mejora": 1,
+      "empeora": 4,
+      "contrario": 3,
+      "nada": 24,
+      "mejoraConVueltaEnContra": 1,
+      "empeoraConVueltaAFavor": 4
+    },
+    {
+      "id": "F1",
+      "mejora": 2,
+      "empeora": 4,
+      "contrario": 2,
+      "nada": 24,
+      "mejoraConVueltaEnContra": 2,
+      "empeoraConVueltaAFavor": 1
+    },
+    {
+      "id": "F2",
+      "mejora": 1,
+      "empeora": 3,
+      "contrario": 5,
+      "nada": 23,
+      "mejoraConVueltaEnContra": 1,
+      "empeoraConVueltaAFavor": 2
+    },
+    {
+      "id": "F3",
+      "mejora": 1,
+      "empeora": 6,
+      "contrario": 2,
+      "nada": 23,
+      "mejoraConVueltaEnContra": 1,
+      "empeoraConVueltaAFavor": 5
+    },
+    {
+      "id": "F4",
+      "mejora": 4,
+      "empeora": 4,
+      "contrario": 0,
+      "nada": 24,
+      "mejoraConVueltaEnContra": 4,
+      "empeoraConVueltaAFavor": 4
+    },
+    {
+      "id": "E8",
+      "mejora": 2,
+      "empeora": 1,
+      "contrario": 0,
+      "nada": 29,
+      "mejoraConVueltaEnContra": 0,
+      "empeoraConVueltaAFavor": 0
+    },
+    {
+      "id": "E9",
+      "mejora": 1,
+      "empeora": 1,
+      "contrario": 0,
+      "nada": 29,
+      "mejoraConVueltaEnContra": 0,
+      "empeoraConVueltaAFavor": 0
+    },
+    {
+      "id": "V1",
       "mejora": 0,
       "empeora": 0,
       "contrario": 0,
@@ -889,7 +1033,7 @@
       "empeoraConVueltaAFavor": 0
     },
     {
-      "id": "V4",
+      "id": "V2",
       "mejora": 0,
       "empeora": 0,
       "contrario": 0,
@@ -899,19 +1043,19 @@
     },
     {
       "id": "V5",
-      "mejora": 6,
+      "mejora": 0,
       "empeora": 0,
       "contrario": 0,
-      "nada": 26,
+      "nada": 32,
       "mejoraConVueltaEnContra": 0,
       "empeoraConVueltaAFavor": 0
     },
     {
       "id": "V6",
       "mejora": 0,
-      "empeora": 6,
+      "empeora": 0,
       "contrario": 0,
-      "nada": 26,
+      "nada": 32,
       "mejoraConVueltaEnContra": 0,
       "empeoraConVueltaAFavor": 0
     }
@@ -939,73 +1083,61 @@
       "E3": {
         "S22": {
           "primeraRonda": "sube",
-          "mediaOAlta": "sube"
+          "mediaOAlta": "nada"
         }
       },
       "E4": {
         "S22": {
           "primeraRonda": "baja",
-          "mediaOAlta": "baja"
+          "mediaOAlta": "nada"
         }
       },
       "E4D": {
         "S22": {
           "primeraRonda": "baja",
-          "mediaOAlta": "baja"
-        }
-      },
-      "E5": {
-        "S22": {
-          "primeraRonda": "sube",
-          "mediaOAlta": "contrario"
-        }
-      },
-      "E5D": {
-        "S22": {
-          "primeraRonda": "sube",
-          "mediaOAlta": "sube"
+          "mediaOAlta": "nada"
         }
       },
       "E6": {
         "S22": {
           "primeraRonda": "contrario",
-          "mediaOAlta": "baja"
+          "mediaOAlta": "sube"
         }
       },
       "E7": {
         "S22": {
-          "primeraRonda": "contrario",
-          "mediaOAlta": "sube"
+          "primeraRonda": "baja",
+          "mediaOAlta": "nada"
         }
       },
       "E7D": {
         "S22": {
           "primeraRonda": "baja",
-          "mediaOAlta": "baja"
+          "mediaOAlta": "nada"
         }
       },
       "F1": {
         "S22": {
-          "primeraRonda": "contrario",
-          "mediaOAlta": "baja"
+          "primeraRonda": "sube",
+          "mediaOAlta": "nada"
         }
       },
       "F2": {
         "S22": {
           "primeraRonda": "sube",
-          "mediaOAlta": "sube"
+          "mediaOAlta": "nada"
         }
       },
       "F3": {
         "S22": {
           "primeraRonda": "sube",
-          "mediaOAlta": "sube"
+          "mediaOAlta": "nada"
         }
       },
       "F4": {
         "S22": {
           "primeraRonda": "baja",
-          "mediaOAlta": "baja"
+          "mediaOAlta": "nada"
         }
       },
       "E8": {
@@ -1020,31 +1152,13 @@
           "mediaOAlta": "sube"
         }
       },
-      "E10": {
-        "S22": {
-          "primeraRonda": "baja",
-          "mediaOAlta": "nada"
-        }
-      },
       "V1": {
-        "S22": {
-          "primeraRonda": "contrario",
-          "mediaOAlta": "nada"
-        }
-      },
-      "V2": {
-        "S22": {
-          "primeraRonda": "contrario",
-          "mediaOAlta": "nada"
-        }
-      },
-      "V3": {
         "S22": {
           "primeraRonda": "nada",
           "mediaOAlta": "nada"
         }
       },
-      "V4": {
+      "V2": {
         "S22": {
           "primeraRonda": "nada",
           "mediaOAlta": "nada"
@@ -1052,13 +1166,13 @@
       },
       "V5": {
         "S22": {
-          "primeraRonda": "contrario",
+          "primeraRonda": "nada",
           "mediaOAlta": "nada"
         }
       },
       "V6": {
         "S22": {
-          "primeraRonda": "contrario",
+          "primeraRonda": "nada",
           "mediaOAlta": "nada"
         }
       }
@@ -1066,354 +1180,292 @@
   },
   "socialEscenarios": {
     "E6": {
-      "mejoran": 15,
+      "mejoran": 11,
       "empeoran": 4,
       "contrarias": 0,
-      "saldo": 11,
-      "saldoFirme": 8,
-      "mejoranFirme": 10,
+      "saldo": 7,
+      "saldoFirme": 4,
+      "mejoranFirme": 6,
       "empeoranFirme": 2
     },
-    "E1": {
-      "mejoran": 11,
-      "empeoran": 1,
-      "contrarias": 0,
-      "saldo": 10,
-      "saldoFirme": 6,
-      "mejoranFirme": 6,
-      "empeoranFirme": 0
-    },
-    "E9": {
-      "mejoran": 10,
-      "empeoran": 1,
-      "contrarias": 0,
-      "saldo": 9,
-      "saldoFirme": 4,
-      "mejoranFirme": 4,
-      "empeoranFirme": 0
-    },
-    "E10": {
-      "mejoran": 10,
-      "empeoran": 1,
-      "contrarias": 0,
-      "saldo": 9,
-      "saldoFirme": 0,
-      "mejoranFirme": 0,
-      "empeoranFirme": 0
-    },
-    "E2": {
-      "mejoran": 9,
-      "empeoran": 1,
-      "contrarias": 2,
-      "saldo": 8,
-      "saldoFirme": 0,
-      "mejoranFirme": 0,
-      "empeoranFirme": 0
-    },
     "E4": {
-      "mejoran": 10,
-      "empeoran": 3,
-      "contrarias": 0,
-      "saldo": 7,
-      "saldoFirme": 7,
-      "mejoranFirme": 7,
-      "empeoranFirme": 0
-    },
-    "E4D": {
-      "mejoran": 10,
-      "empeoran": 3,
-      "contrarias": 0,
-      "saldo": 7,
-      "saldoFirme": 7,
-      "mejoranFirme": 7,
-      "empeoranFirme": 0
-    },
-    "E3": {
-      "mejoran": 9,
-      "empeoran": 2,
-      "contrarias": 1,
-      "saldo": 7,
-      "saldoFirme": 5,
-      "mejoranFirme": 5,
-      "empeoranFirme": 0
-    },
-    "E8": {
-      "mejoran": 7,
-      "empeoran": 1,
-      "contrarias": 2,
-      "saldo": 6,
-      "saldoFirme": 0,
-      "mejoranFirme": 0,
-      "empeoranFirme": 0
-    },
-    "V5": {
-      "mejoran": 6,
-      "empeoran": 0,
-      "contrarias": 0,
-      "saldo": 6,
-      "saldoFirme": 0,
-      "mejoranFirme": 0,
-      "empeoranFirme": 0
-    },
-    "V1": {
       "mejoran": 8,
       "empeoran": 3,
       "contrarias": 0,
       "saldo": 5,
+      "saldoFirme": 1,
+      "mejoranFirme": 1,
+      "empeoranFirme": 0
+    },
+    "E4D": {
+      "mejoran": 8,
+      "empeoran": 3,
+      "contrarias": 0,
+      "saldo": 5,
+      "saldoFirme": 1,
+      "mejoranFirme": 1,
+      "empeoranFirme": 0
+    },
+    "E1": {
+      "mejoran": 3,
+      "empeoran": 1,
+      "contrarias": 0,
+      "saldo": 2,
+      "saldoFirme": 3,
+      "mejoranFirme": 3,
+      "empeoranFirme": 0
+    },
+    "E2": {
+      "mejoran": 5,
+      "empeoran": 3,
+      "contrarias": 0,
+      "saldo": 2,
       "saldoFirme": 0,
       "mejoranFirme": 0,
       "empeoranFirme": 0
     },
     "E7": {
-      "mejoran": 8,
-      "empeoran": 4,
-      "contrarias": 0,
-      "saldo": 4,
-      "saldoFirme": 4,
-      "mejoranFirme": 5,
-      "empeoranFirme": 1
+      "mejoran": 4,
+      "empeoran": 2,
+      "contrarias": 2,
+      "saldo": 2,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
+      "empeoranFirme": 0
     },
-    "E5": {
-      "mejoran": 6,
-      "empeoran": 5,
-      "contrarias": 1,
+    "E8": {
+      "mejoran": 2,
+      "empeoran": 1,
+      "contrarias": 0,
       "saldo": 1,
       "saldoFirme": 0,
       "mejoranFirme": 0,
       "empeoranFirme": 0
     },
-    "V3": {
-      "mejoran": 0,
-      "empeoran": 0,
-      "contrarias": 0,
-      "saldo": 0,
-      "saldoFirme": 0,
-      "mejoranFirme": 0,
-      "empeoranFirme": 0
-    },
-    "V4": {
-      "mejoran": 0,
-      "empeoran": 0,
-      "contrarias": 0,
-      "saldo": 0,
-      "saldoFirme": 0,
-      "mejoranFirme": 0,
-      "empeoranFirme": 0
-    },
-    "E5D": {
-      "mejoran": 6,
-      "empeoran": 6,
-      "contrarias": 0,
-      "saldo": 0,
-      "saldoFirme": -6,
-      "mejoranFirme": 0,
-      "empeoranFirme": 6
-    },
-    "E7D": {
+    "E9": {
       "mejoran": 1,
-      "empeoran": 2,
-      "contrarias": 9,
-      "saldo": -1,
-      "saldoFirme": 6,
-      "mejoranFirme": 6,
+      "empeoran": 1,
+      "contrarias": 0,
+      "saldo": 0,
+      "saldoFirme": 1,
+      "mejoranFirme": 1,
       "empeoranFirme": 0
     },
     "F4": {
-      "mejoran": 1,
-      "empeoran": 2,
-      "contrarias": 9,
-      "saldo": -1,
-      "saldoFirme": 6,
-      "mejoranFirme": 6,
+      "mejoran": 4,
+      "empeoran": 4,
+      "contrarias": 0,
+      "saldo": 0,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
+      "empeoranFirme": 0
+    },
+    "V1": {
+      "mejoran": 0,
+      "empeoran": 0,
+      "contrarias": 0,
+      "saldo": 0,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
       "empeoranFirme": 0
     },
     "V2": {
-      "mejoran": 3,
-      "empeoran": 8,
+      "mejoran": 0,
+      "empeoran": 0,
       "contrarias": 0,
-      "saldo": -5,
+      "saldo": 0,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
+      "empeoranFirme": 0
+    },
+    "V5": {
+      "mejoran": 0,
+      "empeoran": 0,
+      "contrarias": 0,
+      "saldo": 0,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
+      "empeoranFirme": 0
+    },
+    "V6": {
+      "mejoran": 0,
+      "empeoran": 0,
+      "contrarias": 0,
+      "saldo": 0,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
+      "empeoranFirme": 0
+    },
+    "E3": {
+      "mejoran": 1,
+      "empeoran": 2,
+      "contrarias": 1,
+      "saldo": -1,
       "saldoFirme": 0,
       "mejoranFirme": 0,
       "empeoranFirme": 0
     },
     "F1": {
-      "mejoran": 3,
-      "empeoran": 8,
-      "contrarias": 1,
-      "saldo": -5,
-      "saldoFirme": -5,
-      "mejoranFirme": 0,
-      "empeoranFirme": 5
-    },
-    "V6": {
-      "mejoran": 0,
-      "empeoran": 6,
-      "contrarias": 0,
-      "saldo": -6,
+      "mejoran": 2,
+      "empeoran": 4,
+      "contrarias": 2,
+      "saldo": -2,
       "saldoFirme": 0,
       "mejoranFirme": 0,
       "empeoranFirme": 0
     },
     "F2": {
       "mejoran": 1,
-      "empeoran": 9,
-      "contrarias": 2,
-      "saldo": -8,
-      "saldoFirme": -6,
+      "empeoran": 3,
+      "contrarias": 5,
+      "saldo": -2,
+      "saldoFirme": -1,
       "mejoranFirme": 0,
-      "empeoranFirme": 6
+      "empeoranFirme": 1
+    },
+    "E7D": {
+      "mejoran": 1,
+      "empeoran": 4,
+      "contrarias": 3,
+      "saldo": -3,
+      "saldoFirme": 0,
+      "mejoranFirme": 0,
+      "empeoranFirme": 0
     },
     "F3": {
       "mejoran": 1,
-      "empeoran": 9,
+      "empeoran": 6,
       "contrarias": 2,
-      "saldo": -8,
-      "saldoFirme": -6,
+      "saldo": -5,
+      "saldoFirme": -1,
       "mejoranFirme": 0,
-      "empeoranFirme": 6
+      "empeoranFirme": 1
     }
   },
   "resultadosSociales": 32,
   "hipotesisCalc": {
-    "total": 33,
-    "hipotesis": 29,
+    "total": 44,
+    "hipotesis": 40,
     "conjeturas": 4,
-    "conEfecto": 2,
-    "sinEfecto": 31,
+    "conEfecto": 3,
+    "sinEfecto": 41,
     "paquetes": [],
     "escenarios": {
       "E6": {
-        "firme": 8,
-        "apoyo": 11,
-        "hipotesis": 11
-      },
-      "E1": {
-        "firme": 6,
-        "apoyo": 10,
-        "hipotesis": 10
-      },
-      "E9": {
         "firme": 4,
-        "apoyo": 9,
-        "hipotesis": 9
-      },
-      "E10": {
-        "firme": 0,
-        "apoyo": 9,
+        "apoyo": 7,
         "hipotesis": 9
       },
       "E2": {
         "firme": 0,
-        "apoyo": 8,
+        "apoyo": 2,
         "hipotesis": 8
       },
-      "E3": {
-        "firme": 5,
-        "apoyo": 7,
-        "hipotesis": 7
-      },
       "E4": {
-        "firme": 7,
-        "apoyo": 7,
+        "firme": 1,
+        "apoyo": 5,
         "hipotesis": 7
       },
       "E4D": {
-        "firme": 7,
-        "apoyo": 7,
+        "firme": 1,
+        "apoyo": 5,
         "hipotesis": 7
+      },
+      "E1": {
+        "firme": 3,
+        "apoyo": 2,
+        "hipotesis": 4
+      },
+      "E7": {
+        "firme": 0,
+        "apoyo": 2,
+        "hipotesis": 4
       },
       "E8": {
         "firme": 0,
-        "apoyo": 6,
-        "hipotesis": 6
-      },
-      "V5": {
-        "firme": 0,
-        "apoyo": 6,
-        "hipotesis": 6
-      },
-      "V1": {
-        "firme": 0,
-        "apoyo": 5,
-        "hipotesis": 5
-      },
-      "E7": {
-        "firme": 4,
-        "apoyo": 4,
-        "hipotesis": 4
-      },
-      "E5": {
-        "firme": 0,
         "apoyo": 1,
-        "hipotesis": 1
+        "hipotesis": 3
       },
-      "E7D": {
-        "firme": 6,
+      "E9": {
+        "firme": 1,
+        "apoyo": 0,
+        "hipotesis": 2
+      },
+      "E3": {
+        "firme": 0,
         "apoyo": -1,
         "hipotesis": 1
       },
-      "E5D": {
-        "firme": -6,
-        "apoyo": 0,
-        "hipotesis": 0
-      },
-      "V3": {
+      "V1": {
         "firme": 0,
         "apoyo": 0,
         "hipotesis": 0
       },
-      "V4": {
+      "V2": {
+        "firme": 0,
+        "apoyo": 0,
+        "hipotesis": 0
+      },
+      "V5": {
+        "firme": 0,
+        "apoyo": 0,
+        "hipotesis": 0
+      },
+      "V6": {
         "firme": 0,
         "apoyo": 0,
         "hipotesis": 0
       },
       "F4": {
-        "firme": 6,
-        "apoyo": -1,
+        "firme": 0,
+        "apoyo": 0,
         "hipotesis": -1
       },
+      "E7D": {
+        "firme": 0,
+        "apoyo": -3,
+        "hipotesis": -2
+      },
       "F1": {
-        "firme": -5,
-        "apoyo": -5,
-        "hipotesis": -5
-      },
-      "V2": {
         "firme": 0,
-        "apoyo": -5,
-        "hipotesis": -5
-      },
-      "V6": {
-        "firme": 0,
-        "apoyo": -6,
-        "hipotesis": -6
+        "apoyo": -2,
+        "hipotesis": -4
       },
       "F2": {
-        "firme": -6,
-        "apoyo": -8,
-        "hipotesis": -8
+        "firme": -1,
+        "apoyo": -2,
+        "hipotesis": -4
       },
       "F3": {
-        "firme": -6,
-        "apoyo": -8,
+        "firme": -1,
+        "apoyo": -5,
         "hipotesis": -8
       }
     },
     "primeras": [
+      {
+        "de": "Participación electoral total",
+        "a": "Aislamiento social objetivo",
+        "signo": "-",
+        "clase": "Hipótesis",
+        "medidas": 15,
+        "cambio": 30
+      },
+      {
+        "de": "Brecha de participación por renta del barrio",
+        "a": "Gasto público en sanidad",
+        "signo": "-",
+        "clase": "Hipótesis",
+        "medidas": 7,
+        "cambio": 16
+      },
       {
         "de": "Empleo",
         "a": "Paro",
         "signo": "-",
         "clase": "Hipótesis",
         "medidas": 4,
-        "cambio": 18
-      },
-      {
-        "de": "Identidad partidista",
-        "a": "Voto a partidos con conductas antipluralistas",
-        "signo": "+",
-        "clase": "Hipótesis",
-        "medidas": 4,
-        "cambio": 6
+        "cambio": 8
       }
     ]
   },
@@ -1421,172 +1473,137 @@
     "paquetes": [],
     "escenarios": {
       "E6": {
-        "base": 11,
-        "premisas": 11,
-        "mejoran": 15,
+        "base": 7,
+        "premisas": 7,
+        "mejoran": 11,
         "empeoran": 4,
         "contrarias": 0
       },
-      "E1": {
-        "base": 10,
-        "premisas": 10,
-        "mejoran": 11,
-        "empeoran": 1,
-        "contrarias": 0
-      },
-      "E9": {
-        "base": 9,
-        "premisas": 9,
-        "mejoran": 10,
-        "empeoran": 1,
-        "contrarias": 0
-      },
-      "E10": {
-        "base": 9,
-        "premisas": 9,
-        "mejoran": 10,
-        "empeoran": 1,
-        "contrarias": 0
-      },
-      "E2": {
-        "base": 8,
-        "premisas": 8,
-        "mejoran": 9,
-        "empeoran": 1,
-        "contrarias": 2
-      },
-      "E3": {
-        "base": 7,
-        "premisas": 7,
-        "mejoran": 9,
-        "empeoran": 2,
-        "contrarias": 1
-      },
       "E4": {
-        "base": 7,
-        "premisas": 7,
-        "mejoran": 10,
-        "empeoran": 3,
-        "contrarias": 0
-      },
-      "E4D": {
-        "base": 7,
-        "premisas": 7,
-        "mejoran": 10,
-        "empeoran": 3,
-        "contrarias": 0
-      },
-      "E8": {
-        "base": 6,
-        "premisas": 6,
-        "mejoran": 7,
-        "empeoran": 1,
-        "contrarias": 2
-      },
-      "V5": {
-        "base": 6,
-        "premisas": 6,
-        "mejoran": 6,
-        "empeoran": 0,
-        "contrarias": 0
-      },
-      "V1": {
         "base": 5,
         "premisas": 5,
         "mejoran": 8,
         "empeoran": 3,
         "contrarias": 0
       },
-      "E7": {
-        "base": 4,
-        "premisas": 4,
+      "E4D": {
+        "base": 5,
+        "premisas": 5,
         "mejoran": 8,
+        "empeoran": 3,
+        "contrarias": 0
+      },
+      "E1": {
+        "base": 2,
+        "premisas": 2,
+        "mejoran": 3,
+        "empeoran": 1,
+        "contrarias": 0
+      },
+      "E2": {
+        "base": 2,
+        "premisas": 2,
+        "mejoran": 5,
+        "empeoran": 3,
+        "contrarias": 0
+      },
+      "E7": {
+        "base": 2,
+        "premisas": 2,
+        "mejoran": 4,
+        "empeoran": 2,
+        "contrarias": 2
+      },
+      "E8": {
+        "base": 1,
+        "premisas": 1,
+        "mejoran": 2,
+        "empeoran": 1,
+        "contrarias": 0
+      },
+      "F4": {
+        "base": 0,
+        "premisas": 0,
+        "mejoran": 4,
         "empeoran": 4,
         "contrarias": 0
       },
-      "E5": {
-        "base": 1,
-        "premisas": 1,
-        "mejoran": 6,
-        "empeoran": 5,
-        "contrarias": 1
-      },
-      "E5D": {
+      "E9": {
         "base": 0,
         "premisas": 0,
-        "mejoran": 6,
-        "empeoran": 6,
+        "mejoran": 1,
+        "empeoran": 1,
         "contrarias": 0
       },
-      "V3": {
+      "V1": {
         "base": 0,
         "premisas": 0,
         "mejoran": 0,
         "empeoran": 0,
         "contrarias": 0
-      },
-      "V4": {
-        "base": 0,
-        "premisas": 0,
-        "mejoran": 0,
-        "empeoran": 0,
-        "contrarias": 0
-      },
-      "E7D": {
-        "base": -1,
-        "premisas": -1,
-        "mejoran": 1,
-        "empeoran": 2,
-        "contrarias": 9
-      },
-      "F4": {
-        "base": -1,
-        "premisas": -1,
-        "mejoran": 1,
-        "empeoran": 2,
-        "contrarias": 9
-      },
-      "F1": {
-        "base": -5,
-        "premisas": -5,
-        "mejoran": 3,
-        "empeoran": 8,
-        "contrarias": 1
       },
       "V2": {
-        "base": -5,
-        "premisas": -5,
-        "mejoran": 3,
-        "empeoran": 8,
+        "base": 0,
+        "premisas": 0,
+        "mejoran": 0,
+        "empeoran": 0,
+        "contrarias": 0
+      },
+      "V5": {
+        "base": 0,
+        "premisas": 0,
+        "mejoran": 0,
+        "empeoran": 0,
         "contrarias": 0
       },
       "V6": {
-        "base": -6,
-        "premisas": -6,
+        "base": 0,
+        "premisas": 0,
         "mejoran": 0,
-        "empeoran": 6,
+        "empeoran": 0,
         "contrarias": 0
       },
-      "F2": {
-        "base": -8,
-        "premisas": -8,
+      "E3": {
+        "base": -1,
+        "premisas": -1,
         "mejoran": 1,
-        "empeoran": 9,
+        "empeoran": 2,
+        "contrarias": 1
+      },
+      "F1": {
+        "base": -2,
+        "premisas": -2,
+        "mejoran": 2,
+        "empeoran": 4,
         "contrarias": 2
       },
-      "F3": {
-        "base": -8,
-        "premisas": -8,
+      "F2": {
+        "base": -2,
+        "premisas": -2,
         "mejoran": 1,
-        "empeoran": 9,
+        "empeoran": 3,
+        "contrarias": 5
+      },
+      "E7D": {
+        "base": -3,
+        "premisas": -3,
+        "mejoran": 1,
+        "empeoran": 4,
+        "contrarias": 3
+      },
+      "F3": {
+        "base": -5,
+        "premisas": -5,
+        "mejoran": 1,
+        "empeoran": 6,
         "contrarias": 2
       }
     }
   },
   "busqueda": {
-    "desactivada": "Desactivada (25/10/2026): reactivada con las dos caras del salario mínimo, tres criterios elegían desregular el trabajo de plataformas, que solo sale de un hueco del mapa (solo está su coste en empleo).",
-    "palancas": 16,
-    "medidasAisladas": 31
+    "desactivada": "Desactivada (25/10/2026): reactivada con las dos caras del salario mínimo, tres criterios elegían desregular el trabajo de plataformas, que salía de un hueco del mapa (entonces solo estaba su coste en empleo; después entró su otra cara, también de confianza baja).",
+    "palancas": 11,
+    "medidasAisladas": 21
   },
   "arquetipos": [
     {
@@ -1604,18 +1621,6 @@
     {
       "id": "AQ4",
       "nombre": "El freno constitucional",
-      "cumple": true,
-      "confianza": "Baja"
-    },
-    {
-      "id": "AQ5",
-      "nombre": "De la desigualdad al voto, y vuelta",
-      "cumple": true,
-      "confianza": "Baja"
-    },
-    {
-      "id": "AQ6",
-      "nombre": "Quien vota, recibe",
       "cumple": true,
       "confianza": "Baja"
     }

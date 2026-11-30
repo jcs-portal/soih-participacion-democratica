@@ -24,7 +24,9 @@ try {
     foreach ($s in $doc.InlineShapes) { if ($s.LinkFormat) { $s.LinkFormat.SavePictureWithDocument = $true; $s.LinkFormat.BreakLink() } }
     # Word no respeta el ancho del HTML: se fija aqui (en puntos) para que titulo e imagen quepan en una pagina
     # y ademas deforma la imagen (toma el ancho del HTML y el alto original): se iguala la escala antes
-    foreach ($s in $doc.InlineShapes) { $s.LockAspectRatio = 0; $s.ScaleHeight = $s.ScaleWidth; $s.LockAspectRatio = -1; if ($s.Width -gt 560) { $s.Width = 560 } }
+    # Ancho maximo: 560 puntos o el ancho util de la pagina si es menor (en vertical, 19/11/2026)
+    $maxw = [Math]::Min(560, $ps.PageWidth - $ps.LeftMargin - $ps.RightMargin)
+    foreach ($s in $doc.InlineShapes) { $s.LockAspectRatio = 0; $s.ScaleHeight = $s.ScaleWidth; $s.LockAspectRatio = -1; if ($s.Width -gt $maxw) { $s.Width = $maxw } }
     $doc.SaveAs2($docx, 16)
     $doc.SaveAs2($pdf, 17)
     $pag = $doc.ComputeStatistics(2)

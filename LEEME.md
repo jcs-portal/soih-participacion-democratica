@@ -5,18 +5,18 @@ votos y políticas consiguen que más personas vivan con dignidad. Con sus datos
 programa que lo calcula. Está hecho para que cualquiera pueda **revisarlo, discutirlo, cambiarle un dato
 y ver qué pasa**.
 
-Autor: Juan Carlos Siria · Versión del paquete: 0.2.4 · Fecha: 17 de noviembre de 2026
+Autor: Juan Carlos Siria · Versión del paquete: 0.2.6 · Fecha: 30 de noviembre de 2026
 
 ## Qué es
 
 - **Un mapa de causas y efectos**: 215 factores (participación, confianza, desigualdad,
-  soledad, reglas electorales, impuestos, gasto, salario mínimo) unidos por 339 relaciones del
+  soledad, reglas electorales, impuestos, gasto, salario mínimo) unidos por 313 relaciones del
   tipo «si esto sube, aquello sube o baja».
 - **Solo cuenta lo que tiene fuente.** Cada relación lleva su nivel de evidencia: firme (un estudio que
   aísla la causa, con datos de España o de la Unión Europea), con apoyo (la causa medida en otro país, o
-  en España solo como asociación) o débil (informe, teoría o lectura parcial). Hay 278 relaciones
-  con respaldo, 28 identidades contables, 4 conjeturas y 29 hipótesis sin fuente; las
-  conjeturas y las hipótesis no entran en el cálculo principal.
+  en España solo como asociación) o débil (informe, teoría o lectura parcial). Hay 241 relaciones
+  con respaldo, 28 identidades contables, 4 conjeturas y 40 hipótesis sin fuente; las
+  conjeturas y las hipótesis no entran en el cálculo principal. Confianza alta: lo firme. Media: lo que tiene apoyo con datos de España o de la Unión Europea. Baja: lo débil y lo medido solo fuera. Si los estudios se contradicen, baja un escalón.
 - **Un objetivo declarado**: se mide cómo viven las personas y cuánta gente participa, no el PIB ni la
   bolsa. Todo se juzga con la misma vara: los riesgos para la democracia se miden por conductas (atacar a
   jueces o a la prensa, señalar a minorías, incumplir sentencias, concentrar poder), no por etiquetas de
@@ -31,7 +31,7 @@ Autor: Juan Carlos Siria · Versión del paquete: 0.2.4 · Fecha: 17 de noviembr
 | Entenderlo en diez minutos | `12_Cases/Participacion democratica/SOIH_12_Participacion_Articulo_v0.1.pdf` |
 | Ver cómo se construye, paso a paso | `12_Cases/Participacion democratica/Como_se_construye_el_modelo.html`: once pasos; cada flecha enseña su fuente |
 | Jugar con él | **En línea: https://jcs-portal.github.io/soih-participacion-democratica/** (ordenador o móvil, sin instalar nada). **Cómo se usa: [Guía del simulador](GUIA_SIMULADOR.md)** |
-| Ver el mapa entero | `Mapa_interactivo_N2.html` y `Esquema_del_sistema.html`, en la carpeta del caso |
+| Ver el mapa entero | `Mapa_interactivo_N2.html`, en la carpeta del caso (`Esquema_del_sistema.html` dibuja solo los bucles de los arquetipos) |
 | Saber de dónde sale cada relación | `datos/relaciones.csv`: mecanismo, fuente, nivel y evidencia en contra de cada una |
 | Ver qué falta por comprobar | `datos/hipotesis_a_contrastar.csv`: las relaciones sin confirmar |
 | Conocer el método | `00_Master_Methodology/SOIH_00_Master_Methodology_v0.2.pdf` |
@@ -112,11 +112,11 @@ texto de la plantilla.
 
 ## Lo que debes saber antes de fiarte
 
-- **Da dirección, no magnitud.** «Mejora» significa que las causas empujan a favor. Además del cálculo
-  del programa, el caso se ha contrastado con datos: como casi ningún peso está medido, se probaron miles
-  de combinaciones de pesos y solo se conservaron las que reproducen lo que dicen los datos. Una
-  conclusión del documento solo se da por buena si se cumple en al menos el 85 % de ellas. Ese análisis
-  no va en este paquete; sus resultados están en el documento.
+- **Da dirección, no magnitud.** «Mejora» significa que las causas empujan a favor. Además, como casi ningún
+  peso está medido, se probaron 150.000 combinaciones de pesos y se descartaron las que chocan con los efectos medidos; con toda la
+  evidencia quedan unas 51.100. Eso no valida el modelo: el filtro es flojo y en algún efecto no encaja. El documento no da por buena
+  ninguna conclusión que no salga con el mismo signo en al menos el 85 % de ellas; no es una probabilidad, y salir no basta, porque se
+  dan por buenas las flechas. Ese análisis no va en este paquete; sus resultados están en el documento.
 - **El resultado depende de lo que se ha estudiado.** Lo que no tiene fuente no cuenta. Ha cambiado cada
   vez que ha entrado evidencia nueva.
 - **Mucha evidencia es de otros países o solo de asociación.** Se indica en cada relación.
@@ -127,6 +127,12 @@ texto de la plantilla.
   inteligencia artificial, con una regla escrita: solo vale lo que se abrió y se leyó en la fuente, y se
   dice cuándo solo se leyó el resumen. Si vas a citar una cifra, ve a su fuente.
 
+## Una prueba que el mapa no ha superado
+
+Se ocultó cada relación con fuente y se miró si el resto del mapa adivinaba su sentido. El mapa contestó pocas veces, acertó más que el azar
+por caminos de dos pasos y como una moneda por los de tres o más, y no superó a comparaciones más simples que no usan causas. Son pocos
+casos y mide coherencia, no verdad. Hasta tener una prueba mejor, lo que llega en tres pasos o más es una pista por comprobar.
+
 ## Cómo contribuir
 
 Lo más útil, por este orden: una **fuente** que respalde o contradiga una relación; un **dato** que llene
@@ -136,4 +142,36 @@ siempre el documento, la página y el enlace.
 ## Licencia y cita
 
 Ver `LICENCIA.md`. Si lo usas, cita: *Juan Carlos Siria, «SOIH · La participación democrática en España
-como sistema», versión 0.2.4, 17 de noviembre de 2026.*
+como sistema», versión 0.2.6, 30 de noviembre de 2026.*
+
+## Cambios de la versión 0.2.6
+
+Los días 29 y 30 de noviembre de 2026 se releyeron las fuentes de las relaciones que más pesaban. De las relaciones con fuente de la versión 0.2.4
+(la anterior publicada: la 0.2.5 no se publicó), trece salieron del mapa, cinco cambiaron de variable, doce pasaron a hipótesis, doce valen
+ahora solo en ciertas condiciones y otras veinte bajaron de confianza; cada una se cuenta una vez. Quedan relaciones por releer con la
+misma vara. También salieron los escenarios preparados y las palancas de los que solo estaba medido cómo se pagan o que no tienen evidencia
+propia (prestaciones universales, listas abiertas, barrios pobres que votan como los ricos, acuerdos entre partidos, prestación por
+desempleo); sus variables siguen en el mapa y se pueden mover a mano, pero el resultado puede ver solo una cara.
+
+Si compartiste la 0.2.4, esto ya no se sostiene:
+
+- Que el voto por correo mejore once resultados: ahora son tres y empeora uno, y el balance es frágil ante su riesgo conocido.
+- Que el hecho de que vote más gente, sin decir cómo, mejore diez resultados: ahora es uno, y empeora otro.
+- Que las listas abiertas suban la participación: lo medido en España es de municipios muy pequeños y no se lleva al Congreso. Un reparto
+  más proporcional, solo, mejora uno y empeora dos, y con evidencia de confianza media o alta no da ninguna afirmación.
+- Que más o menos voto a la derecha radical, o gobiernos más a la izquierda o a la derecha, muevan algún resultado en el cálculo: no
+  queda ninguna afirmación.
+- Que gravar las rentas del capital o bajar impuestos recortando gasto social tengan efectos con evidencia de confianza media o alta: no
+  queda ninguno.
+- Que bajar impuestos recortando servicios empeore nueve resultados: ahora son tres (con confianza media o alta solo
+  uno, el empleo, de un solo estudio), y al variar los pesos solo aguanta que baja el empleo. Bajarlos con déficit pasa de nueve a seis.
+- Que el voto obligatorio mejore nueve resultados y empeore uno: ahora son cinco y tres.
+- Que el gasto social, con evidencia de confianza media o alta, mejore siete resultados: ahora es uno, el empleo, y
+  ese nivel no ve el coste. Y que subir impuestos para reducir el
+  déficit mejore seis: ninguno.
+- Que recortar servicios lleve voto a los extremos o a la derecha radical en cualquier caso: lo medido depende de qué partido gobierna
+  cuando se recorta, y vale aquí solo como condicional.
+- Que bajar la desigualdad reduzca con seguridad la brecha de voto entre ricos y pobres: es evidencia débil. De dos estudios que
+  comparan países, uno lo ve y el otro no lo distingue de cero.
+- Que las medidas muevan el aislamiento y la soledad: el mapa ya no tiene ninguna cadena con evidencia hasta ellos; no quiere decir que no influyan.
+- Que el salario mínimo mejore quince resultados: ahora son once, y con evidencia de confianza media o alta, seis (y empeora dos).

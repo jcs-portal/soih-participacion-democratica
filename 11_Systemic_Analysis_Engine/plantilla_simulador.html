@@ -131,7 +131,7 @@
 </style>
 </head>
 <body>
-<header><div class="tx"><h1 id="titulo"></h1><p class="largo">Simulación abierta: cambia lo que quieras (sube, baja o fija una variable, quítala o añade otras) y mira a qué empuja, a quién beneficia y a quién perjudica. Lo que hagas se queda en tu pantalla y no cambia el modelo para nadie más. Dice hacia dónde, no cuánto.</p><p class="corto">Simulación abierta: cambia lo que quieras. Lo que hagas no cambia el modelo para nadie más. Dice hacia dónde, no cuánto.</p></div><button id="ayuda" type="button">? Cómo se usa</button></header>
+<header><div class="tx"><h1 id="titulo"></h1><p class="largo">Simulación abierta: cambia lo que quieras (sube, baja o fija una variable, quítala o añade otras) y mira a qué empuja, y a quién podría beneficiar o perjudicar. Lo que hagas se queda en tu pantalla y no cambia el modelo para nadie más. Dice hacia dónde, no cuánto.</p><p class="corto">Simulación abierta: cambia lo que quieras. Lo que hagas no cambia el modelo para nadie más. Dice hacia dónde, no cuánto.</p></div><button id="ayuda" type="button">? Cómo se usa</button></header>
 <div id="cuerpo">
   <div class="col" id="izq"></div>
   <div id="centro"><h2>3. El mapa: por dónde viaja el efecto</h2><p class="obs" id="desliza">Desliza de lado para recorrer el mapa y pellizca para ampliarlo.</p><div id="mapa"><svg id="lienzo" viewBox="0 0 1440 900" style="display:block;width:100%"></svg></div><div style="padding:8px 14px" id="pie"></div></div>
@@ -158,7 +158,11 @@
   let escActivo = null, tocado = false;
   let abreEsc = !movil(), abreVar = !movil(), abreLee = !movil();
   // Relaciones que entran en el calculo: las hipotesis del analista solo si se pide de forma expresa (-1)
-  const usa = a => a.h ? minConf === -1 : a.c >= Math.max(minConf, 0);
+  // Nivel -2, «con la premisa» (19/11/2026): las relaciones con apoyo, mas las que la premisa da por ciertas y menos las
+  // que retira (misma regla que el motor). Las condicionales que activa la premisa (k) solo entran en ese nivel.
+  const PRE = DATOS.premisa || null, preA = new Set(PRE ? PRE.activa : []), preD = new Set(PRE ? PRE.desactiva : []);
+  const usa = a => minConf === -2 ? (!preD.has(a.id) && (preA.has(a.id) || (!a.h && !a.k && a.c >= 1)))
+    : a.k ? false : a.h ? minConf === -1 : a.c >= Math.max(minConf, 0);
   let res = new Map();             // id -> [ {pos,neg,cam:[]} x 3 ]
   let ronda = new Map();           // id -> { l: pasos minimos, p, n: vias de primera ronda; P, N: vias posteriores }
 
@@ -228,6 +232,9 @@
     const sc = escActivo !== null ? DATOS.escenarios[escActivo] : null, iIni = DATOS.escenarios.findIndex(s => s.id === DATOS.inicio);
     let h = '<h2>1. Elige qué cambia</h2><p class="pista">Cada variable tiene tres botones: ▲ sube, ● se mantiene, ▼ baja. Pulsa otra vez el mismo para soltarla, o ✕ para quitarla.</p>';
     if (sc) h += `<div class="aviso" style="background:#EAF2F8;border-color:#1F5A8A">${escActivo === iIni && !tocado ? 'Ejemplo cargado: ' : ''}<b>${esc(sc.nombre)}</b>${tocado ? ' <i>(modificado por ti)</i>' : ''}<br>${esc(sc.lectura || '')}${sc.supuesto ? '<br><b>Supuesto:</b> ' + esc(sc.supuesto) : ''}</div>`;
+    // Cara fiscal ausente (28/11/2026, H23): aviso si se mueve en ese sentido una medida cuyo coste no está en el mapa
+    const CFA = DATOS.caraFiscalAusente, sinCoste = CFA ? [...fijo.entries()].filter(([id, v]) => CFA.palancas[id] !== undefined && v === CFA.palancas[id]).map(([id]) => nodo[id].n) : [];
+    if (sinCoste.length) h += `<div class="aviso"><b>Coste fiscal fuera del mapa:</b> ${esc(sinCoste.join('; '))}. Gasta o deja de ingresar, y el mapa no tiene las variables donde estaría ese coste: lo que ves es solo la cara del beneficio. ${esc(CFA.motivo)}</div>`;
     h += '<h3>Lo que cambia ahora</h3>' + (fijo.size ? [...fijo.keys()].map(id => filaVar(id, true)).join('') : '<p class="obs">Nada todavía. Carga un escenario o marca una variable.</p>') +
       (fijo.size ? '<button class="esc" data-e="-1" style="margin-top:6px;border-color:#52606D;color:#52606D">Limpiar todo y empezar de cero</button>' : '');
     // Pruebas propuestas: invitan a comparar; se ocultan las que no cambiarian nada
@@ -244,7 +251,9 @@
       (exo.length ? '<h3>Condiciones externas</h3>' + exo.map(id => filaVar(id)).join('') : '') +
       '<h3>Cualquier otra variable del mapa</h3><select id="otra"><option value="">Añadir variable…</option>' + DATOS.nodos.filter(n => !dec.includes(n.id) && !exo.includes(n.id) && !fijo.has(n.id)).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(n => `<option value="${n.id}">${esc(n.n)}</option>`).join('') + '</select>' +
       '<p class="obs">La variable añadida entra subiendo (▲); cámbiala en «Lo que cambia ahora».</p></details>';
-    h += '<h3>Relaciones que se usan</h3><select id="conf"><option value="1">Confianza baja o superior (sin conjeturas)</option><option value="2">Solo confianza media o alta</option><option value="3">Solo confianza alta</option><option value="0">Añadir conjeturas (una sola afirmación, sin datos)</option><option value="-1">Añadir también hipótesis del analista (sin fuente)</option></select>' +
+    h += '<h3>Relaciones que se usan</h3><select id="conf"><option value="1">Confianza baja o superior (sin conjeturas)</option><option value="2">Solo confianza media o alta</option><option value="3">Solo confianza alta</option><option value="0">Añadir conjeturas (una sola afirmación, sin datos)</option><option value="-1">Añadir también hipótesis del analista (sin fuente)</option>' +
+      (PRE ? `<option value="-2">Con la premisa: ${esc(PRE.nombre)} (no es evidencia)</option>` : '') + '</select>' +
+      (PRE && minConf === -2 ? '<div class="aviso">Estás viendo el mapa <b>como si la premisa fuera cierta</b>: se añaden las relaciones que da por ciertas y se quitan las que niega. Nadie la ha medido; compárala con «Confianza baja o superior».</div>' : '') +
       '<div class="aviso">«Se mantiene» significa que la variable no cambia: corta los efectos que pasarían por ella. Sirve para preguntar, por ejemplo, ' + (DATOS.ejemploMantiene ? esc(DATOS.ejemploMantiene) : 'qué ocurre si se regula el precio <i>y</i> la oferta de alquiler no cae') + '.</div>' +
       (pub.repo ? `<p class="obs">El modelo, los datos y la fuente de cada relación están en <a href="${esc(pub.repo)}" target="_blank" rel="noopener">GitHub</a>${pub.guia ? `, con una <a href="${esc(pub.guia)}" target="_blank" rel="noopener">guía completa</a>` : ''}.</p>` : '');
     izq.innerHTML = h;
@@ -297,7 +306,7 @@
       let tag = '<span class="tag nada">no le llega</span>';
       if (f) { const sf = f.p && f.n ? 0 : f.p ? 1 : -1;
         tag = `<span class="tag ${sf === 0 ? 'dos' : sf > 0 ? 'sube' : 'baja'}">${sf === 0 ? 'empuja en los dos sentidos' : sf > 0 ? 'empuja a que suba' : 'empuja a que baje'}</span>` +
-          (f.l > L ? `<span class="tag tarde">llega más tarde (${pasos(f.l)}): cuenta como efecto de vuelta</span>` : ''); }
+          (f.l > L ? `<span class="tag tarde">camino más largo (${pasos(f.l)}): cuenta como efecto de vuelta</span>` : ''); }
       h += `<div class="palF"><div class="cab"><b>${fl(s0)} ${esc(nodo[o].n)}</b> ${tag}</div>`;
       if (f) {
         const cam = f.cam.slice().sort((a, b) => b.c - a.c || a.r - b.r);
@@ -328,7 +337,7 @@
     if (![...fijo.values()].some(v => v)) h += '<p>Elige un escenario o marca la tendencia de alguna variable.</p>';
     else { const t = recuento();
       h += `<p class="pista">En primera ronda, de ${t.total} resultados que le importan a alguien:</p><div id="resumen"><span class="mej">✓ ${t.mej} mejoran</span><span class="emp">✗ ${t.emp} empeoran</span><span class="mix">◆ ${t.mix} con vías contrarias</span><span class="nul">${t.nul} sin vía</span></div>` +
-        `<p class="leyenda"><span class="mej">Verde</span>: todas las vías empujan a mejor. <span class="emp">Rojo</span>: a peor. <span class="mix">Morado ◆</span>: hay vías en los dos sentidos y el modelo no sabe cuál pesa más. <b>Pulsa una celda para ver por qué.</b></p>`; }
+        `<p class="leyenda"><span class="mej">Verde</span>: todas las vías que cuentan en esa casilla empujan a mejor (en la primera ronda solo cuentan las más cortas; las largas pueden ir en contra y salen en «Efectos de vuelta»). <span class="emp">Rojo</span>: a peor. <span class="mix">Morado ◆</span>: hay vías en los dos sentidos y el modelo no sabe cuál pesa más. <span class="nul">Sin vía</span>: el mapa no tiene ningún camino hasta ese resultado con las relaciones elegidas; no quiere decir que no le afecte. <b>Pulsa una celda para ver por qué.</b></p>`; }
     const tip = { plazo: 'Cuándo llega cada vía: se suman los retrasos de sus eslabones', conj: 'Todas las vías juntas, sin separar por plazo', pr: 'Lo que dicen las vías más cortas (menos eslabones)', ev: 'Las vías más largas: rodeos y realimentaciones, a favor o en contra' };
     const th = (t, x, hz, fil) => `<th${hz ? ' class="hz"' : ''}${fil ? ' rowspan="2"' : ''} style="text-align:center"><abbr title="${tip[t]}">${x}</abbr></th>`;
     h += `<details class="leeT"${abreLee ? ' open' : ''}><summary>Cómo leer la tabla</summary>` +
@@ -336,9 +345,9 @@
       (movil() ? '<dt>Plazos</dt><dd>En una pantalla ancha hay además tres columnas de plazo: menos de 1 año, de 1 a 4 y más de 4.</dd>'
         : '<dt>Tiempo en notarse: menos de 1 año · de 1 a 4 años · más de 4 años</dt><dd>Cuánto tarda en notarse cada vía. Cada relación del mapa tarda en notarse (inmediata, meses, de 1 a 3 años o más de 3); se suman los retrasos de todos los eslabones de la vía y se coloca en su columna.</dd>') +
       '<dt>Conjunto</dt><dd>Todas las vías juntas, sin separar por plazo.</dd>' +
-      '<dt>Primera ronda</dt><dd>Lo que dicen solo las vías más cortas, las de menos eslabones; debajo, cuántos pasos tienen. Es el efecto directo, lo que promete quien propone la medida, y el veredicto que usan el resumen y el recuadro de arriba. Ojo: corta no quiere decir rápida; una vía de dos pasos lentos puede tardar años.</dd>' +
-      '<dt>Efectos de vuelta</dt><dd>Las vías más largas, que dan un rodeo o vuelven sobre sí mismas. Se cuentan a favor o en contra de lo que le conviene al resultado (lo que pone «Mejora si…»). Avisan de que el efecto directo puede quedar compensado, en parte o del todo, más adelante.</dd></dl>' +
-      '<p>Que mande la primera ronda es una convención: llega antes, pero el modelo no sabe si pesa más. Y el número de vías no mide la fuerza del efecto.</p></details>';
+      '<dt>Primera ronda</dt><dd>Lo que dicen solo las vías más cortas, las de menos eslabones; debajo, cuántos pasos tienen. Es el efecto más directo y el veredicto que usan el resumen y el recuadro de arriba. Ojo: corta no quiere decir rápida; una vía de dos pasos lentos puede tardar años.</dd>' +
+      '<dt>Efectos de vuelta</dt><dd>Las vías más largas, que dan un rodeo o vuelven sobre sí mismas. Se cuentan a favor o en contra de lo que le conviene al resultado (lo que pone «Mejora si…»). Avisan de que el efecto directo puede quedar compensado, en parte o del todo.</dd></dl>' +
+      '<p>Que mande la primera ronda es una convención: son los caminos con menos pasos; el modelo no sabe si pesan más ni si llegan antes. Y el número de vías no mide la fuerza del efecto. Lo que llega en tres pasos o más es una pista por comprobar: al ocultar relaciones medidas y ver si el resto del mapa las adivinaba, esos caminos acertaron como una moneda (pocos casos).</p></details>';
     h += '<div class="tabla"><table><tr><th rowspan="2">Resultado</th><th class="hz plazoG" colspan="3"><abbr title="' + tip.plazo + '">⏱ Tiempo en notarse</abbr></th>' + th('conj', 'Conjunto', 0, 1) + th('pr', 'Primera ronda', 0, 1) + th('ev', 'Efectos de vuelta', 0, 1) + '</tr><tr>' + HOR.map(x => th('plazo', x, 1)).join('') + '</tr>';
     for (const g of DATOS.resultados) {
       h += `<tr class="dim"><td colspan="7">${esc(g.dimension)}</td></tr>`;
@@ -400,7 +409,7 @@
       if (n.t === 'decision') el('rect', { x: x - RN, y: y - RN, width: RN * 2, height: RN * 2, transform: `rotate(45 ${x} ${y})`, fill: col[n.c], stroke: '#fff', 'stroke-width': 2 }, g);
       else el('circle', { cx: x, cy: y, r: RN, fill: col[n.c], stroke: '#fff', 'stroke-width': 2 }, g);
       if (v.s !== null && v.s !== undefined) { const t = el('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#fff' }, g); t.textContent = v.s > 0 ? '▲' : v.s < 0 ? '▼' : (f ? '●' : '◆'); }
-      const lin = partir(n.n), arriba = y < 130 || DATOS.arriba.includes(id);
+      const lin = partir(n.n.replace(/ [(][^)]{18,}[)]$/, '')), arriba = y < 130 || DATOS.arriba.includes(id);
       lin.forEach((s, i) => { const yy = arriba ? y - RN - 14 - (lin.length - 1 - i) * 15 : y + RN + 22 + i * 15;
         const b = el('text', { x, y: yy, 'text-anchor': 'middle', 'font-size': 13, stroke: '#fff', 'stroke-width': 4, 'stroke-linejoin': 'round' }, g); b.textContent = s;
         const t = el('text', { x, y: yy, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': f ? 700 : 400, fill: '#1F2933' }, g); t.textContent = s; });
@@ -435,9 +444,9 @@
       `<p>El simulador recorre un mapa de ${DATOS.nodos.length} variables y te enseña a qué empuja un cambio: qué mejora, qué empeora, para quién y por qué camino.</p><ol>` +
       `<li><b>Elige qué cambia</b> (${movil() ? 'arriba' : 'a la izquierda'}). ${iIni >= 0 ? `Ya tienes cargado un ejemplo: <i>${esc(DATOS.escenarios[iIni].nombre.replace(/^Referencia: /, ''))}</i>. ` : ''}Cámbialo como quieras: ▲ sube, ● se mantiene, ▼ baja. Quita variables, añade otras o carga otro escenario.</li>` +
       (F ? `<li><b>Mira cómo le llega a la variable que importa</b>. En el recuadro «${esc(F.titulo)}» ves si sube o baja y, para cada variable que hayas movido, la cadena de causas por la que llega el efecto, eslabón a eslabón.</li>` : '') +
-      `<li><b>Mira qué empuja a qué</b> (${movil() ? 'debajo' : 'a la derecha'}). <span class="mej">Verde</span>: todas las vías empujan a mejor. <span class="emp">Rojo</span>: a peor. <span class="mix">Morado ◆</span>: hay vías en los dos sentidos y el modelo no sabe cuál pesa más.</li>` +
+      `<li><b>Mira qué empuja a qué</b> (${movil() ? 'debajo' : 'a la derecha'}). <span class="mej">Verde</span>: las vías más cortas empujan a mejor. <span class="emp">Rojo</span>: a peor. <span class="mix">Morado ◆</span>: hay vías en los dos sentidos y el modelo no sabe cuál pesa más. Las vías largas pueden ir en contra: se dicen aparte.</li>` +
       '<li><b>Pregunta por qué.</b> Pulsa una celda del resultado: verás las cadenas de causas, con el nivel de evidencia de cada una, y el mapa las dibuja.</li></ol>' +
-      '<p class="nota"><b>Dice hacia dónde, no cuánto.</b> No es una predicción: es una manera ordenada de ver a la vez todos los efectos de una decisión, también los que no se suelen contar.</p>' +
+      '<p class="nota"><b>Dice hacia dónde, no cuánto.</b> No es una predicción: es una manera ordenada de ver a la vez los efectos de una decisión que tienen alguna evidencia, también los que no se suelen contar.</p>' +
       '<p><b>Es abierto.</b> Cambia lo que quieras: no se guarda nada ni cambia el modelo para nadie más.' + (pub.repo ? ' Si quieres discutir una relación del mapa, en el repositorio está la fuente de cada una, o la marca de hipótesis si no la tiene.' : '') + '</p>' +
       '<div class="pie">' + (pub.guia ? `<a href="${esc(pub.guia)}" target="_blank" rel="noopener">Guía completa</a>` : '') + (pub.repo ? `<a href="${esc(pub.repo)}" target="_blank" rel="noopener">Modelo, datos y fuentes</a>` : '') + '<button class="vale" type="button" id="vale">Empezar</button></div>';
     document.getElementById('vale').addEventListener('click', cerrarGuia);

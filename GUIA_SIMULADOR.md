@@ -5,8 +5,8 @@ en España». Está escrita para quien no ha trabajado nunca con dinámica de si
 instalar nada ni saber programar.
 
 **Qué hace el simulador, en una frase:** tú dices qué cambia (por ejemplo, «se facilita el voto por
-correo») y él te enseña a qué empuja ese cambio, a quién beneficia, a quién perjudica, en cuánto tiempo
-y por qué camino.
+correo») y él te enseña a qué empuja ese cambio, a quién podría beneficiar o perjudicar, en cuánto tiempo
+y por qué camino, según lo que está estudiado.
 
 Si prefieres empezar por una explicación guiada, abre antes `Como_se_construye_el_modelo.html`: construye
 el mapa paso a paso y, al pulsar cada flecha, enseña de qué estudio sale.
@@ -22,17 +22,17 @@ Parlamento, la soledad, el salario mínimo. El modelo tiene 215.
   la participación; si baja, baja.
 - Signo **(−)**: se mueven en sentido contrario. Si suben los escándalos de corrupción, baja la confianza.
 
-**3. Una vía es una cadena de relaciones.** Facilitar el voto por correo → más participación → menos
-brecha entre barrios ricos y pobres. Eso es una vía de dos pasos. Casi siempre hay varias vías entre una
+**3. Una vía es una cadena de relaciones.** Subir el salario mínimo → menos inseguridad económica → más
+participación. Eso es una vía de dos pasos. Casi siempre hay varias vías entre una
 medida y un resultado, y no todas empujan hacia el mismo lado. El simulador las encuentra todas y te las
 enseña.
 
-**4. El simulador dice hacia dónde, no cuánto.** Te dirá que una medida empuja la brecha a la baja por
-dos vías. No te dirá si baja un punto o diez. Cuando hay vías en los dos sentidos, el resultado depende
+**4. El simulador dice hacia dónde, no cuánto.** Te dirá que una medida empuja la participación al alza por
+una vía. No te dirá cuánto sube. Cuando hay vías en los dos sentidos, el resultado depende
 de cuál pese más, y eso el modelo no lo sabe.
 
-> **No es una bola de cristal.** Es una manera ordenada de ver todos los efectos de una decisión a la
-> vez, incluidos los que no se suelen contar.
+> **No es una bola de cristal.** Es una manera ordenada de ver a la vez los efectos de una decisión que tienen
+> alguna evidencia, incluidos los que no se suelen contar.
 
 ## Cómo abrirlo
 
@@ -83,8 +83,8 @@ Es lo primero que hay que mirar, porque responde a la pregunta del caso. Cada ve
    debajo de la tabla y dibujarlas en el mapa. **Ver la cadena otra vez** repite la animación.
 
 Cuando mueves varias variables a la vez, cada una sale con su etiqueta: **empuja a que suba**, **empuja a
-que baje**, o **en los dos sentidos**. Si su camino es más largo que el de otra, sale además **llega más
-tarde**: cuenta como efecto de vuelta, no en el veredicto. Así se ve qué variable tira hacia cada lado.
+que baje**, o **en los dos sentidos**. Si su camino es más largo que el de otra, sale además **camino más
+largo**: cuenta como efecto de vuelta, no en el veredicto. Así se ve qué variable tira hacia cada lado.
 
 Todas las piezas tienen el mismo tamaño a propósito: el modelo dice hacia dónde, no cuánto. Que una
 variable llegue por más vías no quiere decir que su efecto sea mayor.
@@ -95,14 +95,14 @@ flechas del mapa) va en azul oscuro o gris, sin juicio.
 
 ## Zona 1: elegir qué cambia
 
-**La rápida: un escenario ya preparado.** En **Escenarios preparados** hay 23: reglas electorales,
+**La rápida: un escenario ya preparado.** En **Escenarios preparados** hay 18: reglas electorales,
 gasto, impuestos, salario mínimo y también distintos resultados electorales. Pulsa uno y el simulador lo
 carga entero. Aparece un recuadro azul que explica en qué consiste y, debajo, **Lo que cambia ahora**:
 las variables que mueve ese escenario, con sus botones, para que las cambies o las quites con **✕**.
 **Limpiar todo y empezar de cero** lo borra todo.
 
 En **Prueba esto** hay comparaciones de un clic: la pregunta al revés (qué arrastra que vote más gente),
-las listas abiertas, el salario mínimo y ver solo la evidencia mejor respaldada.
+un reparto de escaños más proporcional, el salario mínimo y ver solo la evidencia mejor respaldada.
 
 **La manual: variable a variable.** En **Todas las variables** está cada variable del mapa. Cada una
 tiene tres botones:
@@ -116,8 +116,10 @@ tiene tres botones:
 Pulsa otra vez el mismo botón para soltarlo, o **✕** para quitar la variable. Debajo de cada nombre de
 decisión, en gris, pone quién la tiene en su mano (las Cortes, el Gobierno, Correos…).
 
-Todo gasto se calcula con su financiación: los escenarios de gasto dicen si se paga con impuestos o con
-déficit, y los de bajar impuestos, qué se deja de pagar. No hay medida gratis.
+En los escenarios preparados, todo gasto va con su financiación: los escenarios de gasto dicen si se paga con impuestos o con
+déficit, y los de bajar impuestos, qué se deja de pagar. No hay medida gratis, aunque con
+«Solo confianza media o alta» ese coste a veces no llega a verse.
+Si mueves una variable de gasto a mano, añade tú quién la paga: el simulador no lo hace solo.
 
 Lo que hagas se queda en tu pantalla y no cambia el modelo para nadie más.
 
@@ -125,7 +127,8 @@ Lo que hagas se queda en tu pantalla y no cambia el modelo para nadie más.
 
 Es la tabla de la derecha. Cada fila es un resultado que le importa a alguien, agrupado por a quién
 afecta: jóvenes, hogares de renta baja, asalariados de salario bajo, barrios de renta baja,
-abstencionistas, personas sin empleo, personas solas o aisladas y el conjunto de la ciudadanía.
+abstencionistas, personas sin empleo, personas solas o aisladas, hogares gitanos en exclusión y el conjunto de la ciudadanía. Las filas de personas solas o aisladas y de hogares gitanos
+salen hoy siempre en gris: ninguna medida llega a ellas por una cadena con evidencia.
 
 **Debajo del nombre de cada resultado** pone cuándo mejora («Mejora si baja»).
 
@@ -133,7 +136,7 @@ abstencionistas, personas sin empleo, personas solas o aisladas y el conjunto de
 
 | Color | Significa |
 |---|---|
-| **Verde** | Todas las vías empujan hacia la mejora |
+| **Verde** | Todas las vías que cuentan en esa casilla empujan hacia la mejora. En el resumen y en el recuadro solo cuentan las más cortas: puede haber efectos de vuelta en contra, y se dicen debajo |
 | **Rojo** | Todas empujan hacia el empeoramiento |
 | **Morado ◆** | Hay vías en los dos sentidos: el modelo no puede decir cuál gana |
 | Un punto gris | Ninguna vía llega hasta ahí |
@@ -149,14 +152,14 @@ el ratón por la cabecera de una columna, sale un resumen):
 |---|---|
 | **Tiempo en notarse:** menos de 1 año · de 1 a 4 años · más de 4 años | ¿Cuánto tarda en notarse el efecto? Cada relación del mapa tarda en notarse (inmediata, meses, de 1 a 3 años o más de 3). Se suman los retrasos de todos los eslabones de una vía, y la vía va a la columna que le toca |
 | Conjunto | Todas las vías juntas, sin distinguir plazos |
-| **Primera ronda** | ¿Qué dicen las vías más cortas, las de menos eslabones? Es el efecto más directo, y debajo pone cuántos pasos tiene. Es el mismo veredicto del resumen y del recuadro de la participación |
+| **Primera ronda** | ¿Qué dicen las vías más cortas, las de menos eslabones? Es el efecto más directo (una convención: no se sabe si pesa más), y debajo pone cuántos pasos tiene. Es el mismo veredicto del resumen y del recuadro de la participación |
 | **Efectos de vuelta** | ¿Y las vías más largas, las que dan un rodeo o vuelven sobre sí mismas? Cuántas van a favor de lo que le conviene a ese resultado y cuántas en contra |
 
 Ojo: «más corta» quiere decir con menos pasos, no más rápida. Una vía de dos pasos lentos puede tardar
 años, y aparecerá en la columna de más de 4 años aunque sea de primera ronda.
 
-Si solo vas a mirar dos columnas, que sean las dos últimas. **Primera ronda** es lo que promete quien
-propone la medida. **Efectos de vuelta** es lo que el sistema devuelve después.
+Si solo vas a mirar dos columnas, que sean las dos últimas. **Primera ronda** son los caminos más cortos.
+**Efectos de vuelta**, los que dan un rodeo: pueden compensar lo anterior, o no. Cuál pesa más no se sabe.
 
 **Pulsa cualquier celda** para ver, debajo de la tabla, las vías una por una.
 
@@ -184,28 +187,28 @@ cálculo recorre las 215.
 
 Es el ejemplo con el que se abre. En el recuadro, la participación **sube**: el voto por correo llega en
 un paso; el voto exterior sin solicitud previa (el voto rogado baja) llega en dos, a través de la
-participación de los residentes en el extranjero, y por eso sale como «llega más tarde».
+participación de los residentes en el extranjero, y por eso sale como «camino más largo».
 
 ![Facilitar el voto por correo](12_Cases/Participacion%20democratica/imagenes/guia_02_voto_correo.png)
 
-Debajo, el recuento: **11 resultados mejoran y 1 empeora**. Baja por la tabla: la
-brecha de participación entre barrios baja por dos vías; la abstención de quien «no pudo» votar baja
-en un paso, el más directo. Pulsa la fila del resultado que empeora y mira por qué camino llega.
+Debajo, el recuento: **3 resultados mejoran y 1 empeora**. Baja por la tabla: la
+abstención de quien «no pudo» votar baja en un paso, el más directo; la participación cívica sube en tres. La brecha
+de participación entre barrios se queda sin vía: que vote más gente no dice quién. El resultado que empeora es el voto a partidos con conductas antipluralistas (los que atacan a
+jueces o a la prensa, señalan a minorías o incumplen sentencias). Pulsa su fila y mira por qué camino llega: es una cadena
+floja, y no debe leerse como que más participación favorece a esos partidos. Y falta una cara: el riesgo
+conocido de la medida, que baje la confianza en el recuento, no está en el cálculo porque nadie lo ha medido en conjunto.
 
-## Ejemplo 2: abrir las listas, y lo que trae
+## Ejemplo 2: un reparto más proporcional, y lo que trae
 
-Pulsa **Mira qué traen las listas abiertas con un reparto más proporcional**.
+Pulsa **Mira qué trae un reparto de escaños más proporcional**.
 
-![Listas abiertas y fórmula más proporcional](12_Cases/Participacion%20democratica/imagenes/guia_03_listas.png)
+![Fórmula más proporcional](12_Cases/Participacion%20democratica/imagenes/guia_03_proporcional.png)
 
-En el recuadro, la participación sube por dos vías de un paso (las listas abiertas y la barrera más baja),
-pero avisa de **2 efectos de vuelta a bajar**: lo que la medida devuelve por caminos más largos. Aquí sale
-además algo morado en la tabla. Mira la fila **Brecha de participación por renta del barrio**: la primera ronda
-dice «mejora» en dos pasos, pero en **Efectos de vuelta** hay dos vías en contra, y en conjunto queda
-◆ 2▲ 2▼: el modelo no puede decir cuál gana. Pulsa la celda para ver las vías. Lee también el recuadro
-azul de la zona 1: la evidencia de las listas abiertas viene de municipios de 100 a 250 habitantes, y el
-propio escenario avisa de que su validez para el Congreso es dudosa. Es el tipo de cosa que una propuesta
-no suele contar.
+En el recuadro, la participación sube por una vía de un paso (la barrera más baja), pero avisa de **1 efecto
+de vuelta a bajar**: lo que la medida devuelve por un camino más largo, con más partidos. Lee también el recuadro
+azul de la zona 1: el beneficio es de confianza baja y está discutido. Si eliges «Solo confianza media o alta», no
+queda nada: ni el beneficio ni el riesgo. No quiere decir que la medida no haga nada, sino que ese nivel no la ve.
+Es el tipo de cosa que una propuesta no suele contar.
 
 ## Ejemplo 3: una política, y cuánto de esto está demostrado
 
@@ -213,10 +216,13 @@ Pulsa **Mira una política: subir el salario mínimo**.
 
 ![Subir el salario mínimo](12_Cases/Participacion%20democratica/imagenes/guia_04_salario_minimo.png)
 
-Es el escenario con más resultados que mejoran (15), y también con costes a la vista: el empleo y
+Es el escenario con más resultados que mejoran (11), y también con costes a la vista: el empleo y
 las horas de los puestos peor pagados empeoran. Las dos caras están medidas y entran en la cuenta. En el
 recuadro se ve que el salario mínimo no toca la participación directamente: llega en dos pasos, porque
-reduce la inseguridad económica y mejora el bienestar, y las dos cosas acercan a votar.
+reduce la inseguridad económica y mejora el bienestar, y las dos cosas acercan a votar. Es una mejora poco segura: las
+dos vías cortas parten de un mismo estudio británico pequeño, y el único que mide la relación directa, en Estados
+Unidos, no encuentra efecto. Ojo: por caminos más
+largos hay efectos en los dos sentidos.
 
 Ahora pulsa **Mira solo la evidencia de confianza media o alta** (o elige esa opción en el desplegable
 **Relaciones que se usan**, al final de la zona 1):
@@ -225,20 +231,28 @@ Ahora pulsa **Mira solo la evidencia de confianza media o alta** (o elige esa op
 |---|---|
 | Confianza baja o superior | Todo lo que tiene algún respaldo. Es la opción de partida |
 | Solo confianza media o alta | Solo lo mejor respaldado |
-| Solo confianza alta | Lo poco que está sólidamente demostrado |
+| Solo confianza alta | Solo lo firme: un estudio que aísla la causa con datos de España o de la Unión Europea |
 | Añadir hipótesis del analista | También las relaciones sin ninguna fuente |
 
-La tabla se vacía mucho, y lo que queda es lo firme. **Qué se aprende:** una conclusión que aguanta con
-«Solo confianza media o alta» es firme. Una que solo aparece con «baja» es una pista razonable, no un
-hecho. Prueba lo mismo con los escenarios de votos (más o menos voto a la derecha radical, gobierno más
-a la izquierda o a la derecha): con la evidencia mejor respaldada no queda ninguna afirmación.
+Qué es cada nivel: alta, lo firme; media, lo que tiene apoyo con datos de España o de la Unión Europea; baja, lo débil y lo medido
+solo fuera. Si los estudios se contradicen, baja un escalón.
+
+El desplegable tiene además las conjeturas (respaldo muy débil) y «Con la premisa», que da por ciertas las tesis del autor y no es evidencia.
+
+La tabla se vacía mucho. **Qué se aprende:** lo que queda está mejor respaldado, pero no es un hecho: parte son
+asociaciones, y a veces queda una sola cara de la medida (lo dice el recuadro azul). Lo que desaparece no está desmentido. Prueba los escenarios de votos (más o menos voto a la derecha radical, gobierno más a la
+izquierda o a la derecha): no sale ninguna afirmación con la evidencia que hay: faltan estudios en España.
 
 ## Errores de lectura frecuentes
 
+- **Fiarse igual de un paso que de cuatro.** Lo que llega en tres pasos o más es una pista por comprobar: en una prueba interna, con pocos
+  casos, esos caminos acertaron como una moneda.
+
 - **Contar vías como si fueran votos.** «3 a la baja y 2 al alza» no significa que gane la baja. Una
   sola vía puede pesar más que tres.
-- **Leer el verde como «funciona».** Verde significa que todas las vías *conocidas y respaldadas*
-  empujan a favor. Puede faltar una vía que nadie ha estudiado.
+- **Leer el verde como «funciona».** Verde significa que las vías que cuentan en esa casilla
+  empujan a favor. En la primera ronda son solo las más cortas: puede haber otras más largas en contra, y puede faltar
+  una vía que nadie ha estudiado.
 - **Leer el punto gris como «no afecta».** Significa que el modelo no tiene ninguna relación respaldada
   que llegue hasta ahí.
 - **Olvidar el plazo.** Una medida puede mejorar algo en un año y empeorarlo en cinco. En el móvil las
@@ -252,7 +266,8 @@ a la izquierda o a la derecha): con la evidencia mejor respaldada no queda ningu
 2. Juega con varias variables a la vez: deja el voto por correo, sube el salario mínimo y baja la presión
    fiscal. Mira en el recuadro qué variable empuja la participación hacia cada lado y cuál llega antes.
 3. Compara **Más gasto social financiado con impuestos** con la misma medida **financiada con déficit**.
-4. Carga **Bajar la presión fiscal recortando servicios públicos** y cuenta las filas en rojo.
+4. Carga **Bajar la presión fiscal recortando servicios públicos** y mira qué mejora, qué empeora, qué sale con vías
+   contrarias y qué queda sin vía.
 5. Elige una medida que defiendas y busca a quién perjudica. Luego una que rechaces y busca a quién
    beneficia.
 
@@ -262,6 +277,5 @@ Cada relación del mapa procede de una fuente: un dato oficial o un estudio, con
 Están en `datos/relaciones.csv`. Si una relación no te convence, puedes quitarla o cambiarla en
 `datos/caso.js` y recalcular; el archivo `LEEME.md` explica cómo.
 
-Las capturas de esta guía se hicieron con la versión 0.2.1. Los escenarios que muestran dan lo mismo en la
-0.2.4; solo cambia el recuento de variables (212 entonces, 215 ahora). Si el modelo cambia, los
+Las capturas de esta guía se hicieron con la versión 0.2.6. Si el modelo cambia, los
 números de los ejemplos pueden variar.
